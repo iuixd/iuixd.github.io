@@ -8,7 +8,7 @@ const TimelineProjectCard = ({ href, thumbnail, titleLines, tools, date, idPrefi
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="relative group flex flex-col w-[min(85vw,350px)] items-center rounded-[24px] overflow-hidden bg-turquoise-600 shadow-turquoise-900/10
+      className="relative group flex flex-col w-[min(85vw,350px)] items-center rounded-[24px] overflow-hidden bg-turquoise-700 shadow-turquoise-900/10
       shadow-l hover:shadow-xl hover:scale-101 focus-visible:shadow-xl focus-visible:scale-101 transition-all duration-300 motion-reduce:transition-none"
     >
       {/* Decorative: the card title below already names the project, so the link isn't read twice. */}
@@ -44,7 +44,7 @@ const TimelineProjectCard = ({ href, thumbnail, titleLines, tools, date, idPrefi
         </svg>
       </span>
 
-      <div className="flex flex-col flex-1 z-2 justify-between items-center w-full px-4 py-4 pb-0 text-[11px] text-white/70 bg-turquoise-600">
+      <div className="flex flex-col flex-1 z-2 justify-between items-center w-full px-4 py-4 pb-0 text-[11px] text-white/70 bg-turquoise-700">
         <div className="flex flex-col pb-4 w-full leading-normal">
           <h2 className="text-[21px] font-semibold leading-7 tracking-wider text-white/90">
             {titleLines.map((line, index) => (
@@ -77,7 +77,7 @@ const TimelineProjectCard = ({ href, thumbnail, titleLines, tools, date, idPrefi
               );
             })}
           </div>
-          <span className="w-fit text-xs font-light tracking-wide text-turquoise-200">{date}</span>
+          <span className="w-fit text-xs font-light tracking-wide text-turquoise-50">{date}</span>
         </div>
       </div>
       <span className="sr-only">(opens in a new tab)</span>
