@@ -1,6 +1,7 @@
 import { createHashRouter, RouterProvider, Outlet } from "react-router-dom";
 import Home from "./components/Home";
 import { lazy, Suspense } from "react";
+import { MotionConfig } from "framer-motion";
 const About = lazy(() => import("./components/About"));
 const RecentProjects = lazy(() => import("./components/RecentProjects"));
 const AIVideos = lazy(() => import("./components/AIVideos"));
@@ -73,7 +74,12 @@ const router = createHashRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={router} />;
+  // Honour the OS "reduce motion" setting: Framer Motion skips movement and keeps fades.
+  return (
+    <MotionConfig reducedMotion="user">
+      <RouterProvider router={router} />
+    </MotionConfig>
+  );
 }
 
 export default App;

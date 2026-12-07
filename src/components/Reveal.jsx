@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-// eslint-disable-next-line no-unused-vars
-import { motion, scale, useAnimation, useInView } from 'framer-motion'
+// eslint-disable-next-line no-unused-vars -- motion is used as <motion.div>
+import { motion, useAnimation, useInView } from 'framer-motion'
 
 export default function Reveal({ children}) {
     const ref = useRef(null);

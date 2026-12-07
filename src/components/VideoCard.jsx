@@ -71,7 +71,7 @@ const VideoCard = ({
             >
               {casestudyLabel}
               <svg
-                className="card-link-icon fill-violet-500"
+                className="card-link-icon"
                 viewBox="0 0 16 16"
               >
                 <path

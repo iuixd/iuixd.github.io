@@ -214,15 +214,16 @@
   }
 
   .card-content-link {
-    @apply flex w-fit px-1 py-2 my-4 font-medium items-center rounded-md text-violet-500 cursor-pointer underline hover:no-underline transition;
+    @apply flex w-fit px-1 py-2 my-4 font-medium items-center rounded-md text-violet-700 cursor-pointer underline hover:no-underline transition;
   }
 
   .card-link-icon {
-    @apply ml-2 h-3 w-3 font-semibold fill-violet-500;
+    @apply ml-2 h-3 w-3 font-semibold fill-violet-700;
   }
 
+  /* relative keeps the text above .card-wrapper's sliding hover background (::before). */
   .card-content-wrapper {
-    @apply w-full md:w-[350px] text-turquoise-900 opacity-90 group-hover:opacity-100 transition;
+    @apply relative w-full md:w-[350px] text-turquoise-900;
   }
 
   .card-content-date {
