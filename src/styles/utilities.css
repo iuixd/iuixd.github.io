@@ -211,15 +211,17 @@
   }
 
   .card-wrapper {
-    @apply relative flex min-[360px]:flex-col md:flex-row w-full min-[360px]:px-4 sm:px-4 lg:px-4 xl:px-8 py-2 rounded-lg overflow-hidden text-turquoise-900 cursor-default before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:bg-turquoise-300 before:transition-all before:duration-300 before:ease-in-out hover:before:w-[calc(100%+1rem)];
+    @apply relative flex min-[360px]:flex-col md:flex-row w-full pl-[1em] min-[360px]:pr-4 sm:pr-4 lg:pr-4 xl:pr-8 py-2 rounded-lg overflow-hidden text-turquoise-900 cursor-default before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:bg-turquoise-300 before:transition-all before:duration-300 before:ease-in-out hover:before:w-[calc(100%+1rem)];
   }
 
+  /* Side-by-side layout (md+): the thumbnail column is a fixed share of the card,
+     70% of its earlier natural width at each breakpoint; the text takes the rest. */
   .card-thumbnail-wrapper {
-    @apply relative flex flex-col items-center justify-center mt-3 min-[360px]:mr-0 sm:mr-8 md:mr-8 lg:mr-4 xl:mr-8 p-2 w-fit h-fit rounded-lg bg-white/20 group-hover:bg-turquoise-300;
+    @apply relative flex flex-col items-center justify-center mt-3 min-[360px]:mr-0 sm:mr-8 md:mr-8 lg:mr-4 xl:mr-8 p-2 w-fit md:w-[39.5%] lg:w-[40.1%] xl:w-[40.9%] md:shrink-0 h-fit rounded-lg bg-white/20 group-hover:bg-turquoise-300;
   }
 
   .card-thumbnail-img {
-    @apply w-full max-w-full md:w-[480px] xl:w-[800px] h-auto rounded-lg object-contain;
+    @apply w-full max-w-full h-auto rounded-lg object-contain;
   }
 
   .card-content-link {
@@ -237,6 +239,11 @@
 
   .card-content-date {
     @apply pl-2 my-3 leading-3 border-l border-turquoise-900;
+  }
+
+  /* Home page project list: smaller month/year line. */
+  #projects .card-content-date {
+    @apply text-[12px];
   }
 
   .card-content-paragraph {
