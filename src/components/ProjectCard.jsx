@@ -11,8 +11,10 @@ import thumbnailDacor from "../assets/dacor-thumbnail.webp";
 import thumbnailLumenAIDS from "../assets/lumen-ai-ds-thumbnail.webp";
 import thumbnailEucloidMarketing from "../assets/eucloid-marketing-thumbnail.webp";
 import thumbnailBayadaPayroll from "../assets/Bayada-Payroll-Automation-thumbnail.webp";
+import thumbnailSamsungDAG from "../assets/Samsung-thumbnail.webp";
 
 const thumbnails = {
+  thumbnailSamsungDAG: { src: thumbnailSamsungDAG, width: 1672, height: 941 },
   thumbnailDacor: { src: thumbnailDacor, width: 1536, height: 1024 },
   thumbnailLumenAIDS: { src: thumbnailLumenAIDS, width: 640, height: 360 },
   thumbnailEucloidMarketing: { src: thumbnailEucloidMarketing, width: 1107, height: 673 },
@@ -37,6 +39,17 @@ const thumbnails = {
  */
 // Newest first.
 const projects = [
+  {
+    thumbnail: "thumbnailSamsungDAG",
+    thumbnailAlt: "Thumbnail of Samsung DAG Dynamic Audience Generator Usability Enhancement",
+    date: "Aug 2026",
+    title: "CRM - DAG - Usability Enhancement",
+    description:
+      "Improved the usability of Samsung's Dynamic Audience Generator by simplifying campaign-builder workflows, strengthening guidance, and making analytics and segmentation tasks easier to understand and act on.",
+    badges: ["Enterprise UX", "Usability", "UX Design"],
+    linkLabel: "UX Design Deliverables",
+    link: "https://www.dropbox.com/scl/fo/isikk6my22lzqnw2tzxda/AEFtgbLjJAQuiSXxVpZ-Yb8?rlkey=u3enr6rybf70auoxoz5in5w35&st=wrhftls0&dl=0",
+  },
   {
     thumbnail: "thumbnailLumenAIDS",
     date: "Jul 2026",

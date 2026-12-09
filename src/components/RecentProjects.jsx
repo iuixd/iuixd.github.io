@@ -20,6 +20,7 @@ import thumbnailBayadaPayroll from "../assets/Bayada-Payroll-Automation-thumbnai
 import thumbnailiuixdCopilot from "../assets/iuixd-copilot-thumbnail.webp";
 import thumbnailiuixdDesignConverter from "../assets/iuixd-design-converter-thumbnail.webp";
 import thumbnailLumenAIDS from "../assets/lumen-ai-ds-thumbnail.webp";
+import thumbnailSamsungDAG from "../assets/Samsung-thumbnail.webp";
 import Reveal from "./Reveal";
 import Footer from "./Footer";
 import TimelineProjectCard from "./TimelineProjectCard";
@@ -109,6 +110,16 @@ const RecentProjects = () => {
                       </p>
 
                       <div className="flex flex-col sm:flex-row flex-wrap gap-6">
+                        <TimelineProjectCard
+                          href="https://www.dropbox.com/scl/fo/isikk6my22lzqnw2tzxda/AEFtgbLjJAQuiSXxVpZ-Yb8?rlkey=u3enr6rybf70auoxoz5in5w35&st=wrhftls0&dl=0"
+                          thumbnail={thumbnailSamsungDAG}
+                          titleLines={["CRM - DAG - Usability Enhancement"]}
+                          tools={pickTools("figma")}
+                          date="Aug 2026"
+                          idPrefix="2026-samsung"
+                          thumbnailClassName="aspect-video object-cover"
+                          arrowColorClass="text-turquoise-900 group-hover:text-white group-focus-visible:text-white"
+                        />
                         <TimelineProjectCard
                           href="https://github.com/iuixd/Lumen-AI-DS"
                           thumbnail={thumbnailLumenAIDS}
