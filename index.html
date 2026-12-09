@@ -7,6 +7,12 @@
     <meta name="description" content="Welcome to Srikumar.Design — Portfolio and product design insights by Srikumar. Discover projects, UX strategies, and innovative solutions.">
     <title>Srikumar - Human-AI Experience Designer | Product Designer | Enterprise Design Thinking Practitioner</title>
 
+    <!-- Footer Taj Mahal particles draw nothing until this image arrives. Preloading it at high
+         priority starts it before the JS bundle runs and ahead of the racing game's artwork.
+         (The hero video is not preloaded: browsers ignore as="video", and as="fetch"
+         downloads the video twice.) -->
+    <link rel="preload" href="/assets/tajmahal-clean-reference.webp" as="image" type="image/webp" fetchpriority="high" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -23,7 +29,7 @@
       gtag('config', 'G-GPVJWRX4BW', { anonymize_ip: true });
     </script>
     
-    <script type="module" crossorigin src="/assets/index-CG8ST0Cd.js"></script>
+    <script type="module" crossorigin src="/assets/index-B2xVS88O.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-dQk0gtQ5.js">
     <link rel="modulepreload" crossorigin href="/assets/motion-C7l4GsUI.js">
     <link rel="stylesheet" crossorigin href="/assets/index-KKRy2os5.css">
