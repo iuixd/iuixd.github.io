@@ -246,6 +246,22 @@
     @apply text-[12px];
   }
 
+  /* Home page project list: description at 14px, expressed relative to the
+     default root size (0.875rem) so it still scales with browser text settings. */
+  #projects .card-content-paragraph {
+    @apply text-[0.875rem];
+  }
+
+  /* Home page project list: title at 16px, relative to the default root size (1rem). */
+  #projects .card-content-title {
+    @apply text-[1rem];
+  }
+
+  /* Home page project list: case-study link at 14px, relative to the default root size. */
+  #projects .card-content-link {
+    @apply text-[0.875rem];
+  }
+
   .card-content-paragraph {
     @apply mt-3;
   }
