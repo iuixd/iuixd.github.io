@@ -4,6 +4,7 @@ import myPhoto from '../assets/myPhoto.webp';
 import Alpine from 'alpinejs';
 import Reveal from './Reveal';
 import MiniProjectCard from './MiniProjectCard';
+import VideoBg from './VideoBg';
 import iuixdLogo from '../assets/copilotLogo.svg';
 // eslint-disable-next-line no-unused-vars
 import { motion, useReducedMotion } from 'framer-motion';
@@ -41,7 +42,8 @@ const Hero = () => {
   }, [setAvatarMode]);
 
   return (
-    <>
+    <section className="hero-section">
+      <VideoBg />
       <a href="#" ref={heroPhotoRef} className="photo-link">
       {avatarMode === "hero" && (
         <Reveal>
@@ -94,7 +96,7 @@ const Hero = () => {
         </div>
       </div>
       </Reveal>
-    </>
+    </section>
   );
 };
 

@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import Reveal from './Reveal';
 import HeroSection from './HeroSection';
 import ProjectCard from './ProjectCard';
-import VideoBg from './VideoBg';
 import certBadges from '../assets/certBadges.webp';
 import Work from './Work';
 import Footer from './Footer';
@@ -14,7 +13,15 @@ function Home() {
     return (
       <>
 
-        <VideoBg />
+        <div
+          className="nav-scrolltop-bar"
+          x-bind:class="
+          !scrolledFromTop
+            ? 'bg-turquoise-500 opacity-0'
+            : (window.innerWidth >= 768
+                ? 'bg-turquoise-500 opacity-50'
+                : 'bg-turquoise-500 opacity-90')"
+        ></div>
 
         <div className="body-wrapper"
           data-page-name="home"
