@@ -16,7 +16,7 @@ import photoshopLogo from "../assets/Photoshop-logo.webp";
 import thumbnailLeakShield from "../assets/leakshield-thumbnail.webp";
 import thumbnailEucloidMarketing from "../assets/eucloid-marketing-thumbnail.webp";
 import thumbnailDacor from "../assets/dacor-thumbnail.webp";
-import thumbnailBayadaPayroll from "../assets/Bayada-Payroll-Automation-thumbnail.webp";
+import thumbnailBayadaPayroll from "../assets/Bayada_Payroll_Automation.webp";
 import thumbnailiuixdCopilot from "../assets/iuixd-copilot-thumbnail.webp";
 import thumbnailiuixdDesignConverter from "../assets/iuixd-design-converter-thumbnail.webp";
 import thumbnailLumenAIDS from "../assets/lumen-ai-ds-thumbnail.webp";
@@ -162,7 +162,7 @@ const RecentProjects = () => {
                           tools={pickTools("figma")}
                           date="Mar 2026"
                           idPrefix="2026-dacor"
-                          thumbnailClassName="aspect-video object-contain bg-[#18191d]"
+                          thumbnailClassName="aspect-video object-cover"
                         />
                         <TimelineProjectCard
                           href="https://www.dropbox.com/scl/fi/6a0wtndeetlnmtxmifxe7/Eucloid-Marketing-Design-Deliverables.pdf?rlkey=zxymsglg9rolrxnhhsqzuh2kc&st=q567f6li&dl=0"
@@ -172,6 +172,7 @@ const RecentProjects = () => {
                           date="Feb 2026"
                           idPrefix="2026-eucloid"
                           thumbnailClassName="aspect-video object-cover"
+                          arrowColorClass="text-turquoise-900 group-hover:text-white group-focus-visible:text-white"
                         />
                       </div>
                     </div>

@@ -10,17 +10,17 @@ import userResearch from "../assets/userResearch.webp";
 import thumbnailDacor from "../assets/dacor-thumbnail.webp";
 import thumbnailLumenAIDS from "../assets/lumen-ai-ds-thumbnail.webp";
 import thumbnailEucloidMarketing from "../assets/eucloid-marketing-thumbnail.webp";
-import thumbnailBayadaPayroll from "../assets/Bayada-Payroll-Automation-thumbnail.webp";
+import thumbnailBayadaPayroll from "../assets/Bayada_Payroll_Automation.webp";
 import thumbnailSamsungDAG from "../assets/Samsung-thumbnail.webp";
 
 const thumbnails = {
   thumbnailSamsungDAG: { src: thumbnailSamsungDAG, width: 1672, height: 941 },
-  thumbnailDacor: { src: thumbnailDacor, width: 1536, height: 1024 },
+  thumbnailDacor: { src: thumbnailDacor, width: 1672, height: 941 },
   thumbnailLumenAIDS: { src: thumbnailLumenAIDS, width: 640, height: 360 },
-  thumbnailEucloidMarketing: { src: thumbnailEucloidMarketing, width: 1107, height: 673 },
-  thumbnailBayadaPayroll: { src: thumbnailBayadaPayroll, width: 1087, height: 643 },
-  userResearch: { src: userResearch, width: 1170, height: 775 },
-  LumenaiLogo: { src: LumenaiLogo, width: 120, height: 120 },
+  thumbnailEucloidMarketing: { src: thumbnailEucloidMarketing, width: 1672, height: 941 },
+  thumbnailBayadaPayroll: { src: thumbnailBayadaPayroll, width: 1672, height: 941 },
+  userResearch: { src: userResearch, width: 1600, height: 900 },
+  LumenaiLogo: { src: LumenaiLogo, width: 459, height: 613 },
   thumbnailLumenAI: { src: thumbnailLumenAI, width: 800, height: 500 },
   thumbnailDataPrivacy: { src: thumbnailDataPrivacy, width: 800, height: 450 },
   thumbnailUnifiedDashboard: { src: thumbnailUnifiedDashboard, width: 760, height: 497 },
@@ -45,7 +45,7 @@ const projects = [
     date: "Aug 2026",
     title: "CRM - DAG - Usability Enhancement",
     description:
-      "Improved the usability of Samsung's Dynamic Audience Generator by simplifying campaign-builder workflows, strengthening guidance, and making analytics and segmentation tasks easier to understand and act on.",
+      "Improved Samsung’s Dynamic Audience Generator UX by simplifying campaign workflows, enhancing guidance, and streamlining analytics and segmentation.",
     badges: ["Enterprise UX", "Usability", "UX Design"],
     linkLabel: "UX Design Deliverables",
     link: "https://www.dropbox.com/scl/fo/isikk6my22lzqnw2tzxda/AEFtgbLjJAQuiSXxVpZ-Yb8?rlkey=u3enr6rybf70auoxoz5in5w35&st=wrhftls0&dl=0",
@@ -76,7 +76,7 @@ const projects = [
     date: "Mar 2026",
     title: "Luxury Digital Experience Transformation",
     description:
-      "UX audit and experience strategy for Dacor's luxury appliance website, covering accessibility, global navigation, product discovery and conversion-focused journeys such as Find a Dealer, Brochure Request, SmartThings and Cookie Consent.",
+      "UX audit and experience strategy for Dacor’s luxury appliance website, focusing on accessibility, navigation, product discovery and conversion.",
     badges: ["UX Audit", "UX Strategy", "Accessibility", "UX Design"],
     linkLabel: "UX Design Deliverables",
     link: "https://www.dropbox.com/scl/fo/ln4wqpyqjep0ypuizyhw6/AI6g0BXKZzKWbY1MKDJG3_k?rlkey=c19z1ptx0rkbjcctcywujqpxx&st=t5j810w2&dl=0",
@@ -97,7 +97,7 @@ const projects = [
     date: "May 2025",
     title: "Smart Wealth, Smarter Guidance AI Solution",
     description:
-      "Wealth customers often find personal finance tools overwhelming and impersonal. They seek clear, actionable insights. The goal is to empower them with AI-driven guidance enhanced by human advisor collaboration to support smarter financial decisions.",
+      "Empowering wealth customers with clear, actionable AI-driven financial insights and human advisor collaboration for smarter financial decisions.",
     badges: ["User Research", "Product Design", "Design System"],
     link: "https://www.dropbox.com/scl/fi/3syi8lbwbmvndim3g541i/Case-Study-01-Wealth-App-AI-Driven-Experience.pdf?rlkey=f9n95i0p5qsgip12221sefwaz&st=wvd0dudl&dl=0",
   },
@@ -121,6 +121,11 @@ const projects = [
   },
   {
     thumbnail: "LumenaiLogo",
+    // Portrait animated logo: keep the standard thumbnail width and match the Samsung
+    // thumbnail's 1672x941 box, centred on white. The GIF has 3px of white above the
+    // artwork but 88px below it, so top padding (6.85% of the width) balances the two
+    // gaps and centres the artwork vertically.
+    thumbnailClassName: "aspect-[1672/941] bg-white pt-[6.85%]",
     date: "June 2023",
     title: "Logo Design",
     description:
@@ -173,7 +178,7 @@ const ProjectCard = () => {
   return (
     <section id="projects" className="project-card">
       {projects.map(
-        ({ thumbnail, thumbnailAlt, youtubeLink, date, title, subtitle, description, badges, linkLabel = "Case Study", link }) => {
+        ({ thumbnail, thumbnailAlt, thumbnailClassName, youtubeLink, date, title, subtitle, description, badges, linkLabel = "Case Study", link }) => {
           const image = thumbnails[thumbnail];
 
           return (
@@ -200,7 +205,7 @@ const ProjectCard = () => {
 
                   <img
                     src={image.src}
-                    className="card-thumbnail-img"
+                    className={thumbnailClassName ? `card-thumbnail-img ${thumbnailClassName}` : "card-thumbnail-img"}
                     alt={thumbnailAlt ?? `Thumbnail of ${title}`}
                     width={image.width}
                     height={image.height}
