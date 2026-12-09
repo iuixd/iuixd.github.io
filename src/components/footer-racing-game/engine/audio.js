@@ -585,6 +585,61 @@ export class AudioController {
     this.timeouts.push(setTimeout(() => this.playTone(784, 0.2, "triangle", 0.08), 240));
   }
 
+  // Gold-medal celebration: two confetti-cannon pops, a champagne cork, then a short fizz.
+  // Synthesised like the rest of the game's audio, and silent when the game is muted.
+  playCelebration() {
+    if (this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const noise = this.getNoiseBuffer(ctx);
+
+    const pop = (at, freq, peak) => {
+      const burst = ctx.createBufferSource();
+      burst.buffer = noise;
+      const band = ctx.createBiquadFilter();
+      band.type = "bandpass";
+      band.frequency.value = freq;
+      band.Q.value = 0.9;
+      const burstGain = ctx.createGain();
+      burstGain.gain.setValueAtTime(0.0001, at);
+      burstGain.gain.exponentialRampToValueAtTime(peak, at + 0.004);
+      burstGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
+      burst.connect(band).connect(burstGain).connect(ctx.destination);
+      burst.start(at, Math.random());
+      burst.stop(at + 0.12);
+
+      const thump = ctx.createOscillator();
+      const thumpGain = ctx.createGain();
+      thump.type = "sine";
+      thump.frequency.setValueAtTime(220, at);
+      thump.frequency.exponentialRampToValueAtTime(70, at + 0.08);
+      thumpGain.gain.setValueAtTime(peak * 0.7, at);
+      thumpGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.1);
+      thump.connect(thumpGain).connect(ctx.destination);
+      thump.start(at);
+      thump.stop(at + 0.12);
+    };
+
+    const now = ctx.currentTime + 0.02;
+    pop(now, 1400, 0.2);
+    pop(now + 0.07, 1700, 0.16);
+    pop(now + 0.14, 900, 0.18);
+
+    const fizz = ctx.createBufferSource();
+    fizz.buffer = noise;
+    fizz.loop = true;
+    const hiss = ctx.createBiquadFilter();
+    hiss.type = "highpass";
+    hiss.frequency.value = 3800;
+    const fizzGain = ctx.createGain();
+    fizzGain.gain.setValueAtTime(0.0001, now + 0.16);
+    fizzGain.gain.exponentialRampToValueAtTime(0.03, now + 0.3);
+    fizzGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+    fizz.connect(hiss).connect(fizzGain).connect(ctx.destination);
+    fizz.start(now + 0.16);
+    fizz.stop(now + 2.2);
+  }
+
   destroy() {
     this.timeouts.forEach(clearTimeout);
     this.timeouts = [];

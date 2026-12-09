@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import GoldCelebration from "./GoldCelebration";
 import { formatTime, formatScore, formatDelta } from "./formatters";
 
 function MedalIcon({ styles }) {
@@ -12,46 +13,6 @@ function MedalIcon({ styles }) {
         d="m12 11.2 1.15 2.35 2.55.37-1.85 1.8.44 2.55L12 17.05l-2.29 1.22.44-2.55-1.85-1.8 2.55-.37Z"
       />
     </svg>
-  );
-}
-
-const CONFETTI_COLORS = ["#ffd65a", "#ff8a65", "#70e0de", "#a78bfa", "#4ade80", "#ffffff"];
-
-function Confetti({ styles }) {
-  const pieces = useMemo(
-    () =>
-      Array.from({ length: 36 }, (_, i) => ({
-        id: i,
-        left: Math.random() * 100,
-        delay: Math.random() * 0.5,
-        duration: 2.4 + Math.random() * 1.6,
-        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-        rotate: Math.round(Math.random() * 360),
-        drift: Math.round((Math.random() - 0.5) * 70),
-        size: 5 + Math.random() * 5,
-      })),
-    []
-  );
-
-  return (
-    <div className={styles.confetti} aria-hidden="true">
-      {pieces.map((piece) => (
-        <span
-          key={piece.id}
-          className={styles.confettiPiece}
-          style={{
-            left: `${piece.left}%`,
-            width: `${piece.size}px`,
-            height: `${piece.size * 0.4}px`,
-            background: piece.color,
-            animationDelay: `${piece.delay}s`,
-            animationDuration: `${piece.duration}s`,
-            "--confetti-drift": `${piece.drift}px`,
-            "--confetti-rotate": `${piece.rotate}deg`,
-          }}
-        />
-      ))}
-    </div>
   );
 }
 
@@ -78,7 +39,7 @@ export default function FinishOverlay({ styles, snapshot, onRaceAgain, onNextLev
 
   return (
     <div className={`${styles.overlay} ${styles.finishScrim}`}>
-      {wonGold && <Confetti styles={styles} />}
+      {wonGold && <GoldCelebration className={styles.confetti} />}
       <p className={styles.finishLabel}>
         {retired ? "RACE ENDED" : snapshot.hasNextLevel ? "CIRCUIT COMPLETE" : "CHAMPIONSHIP COMPLETE"}
       </p>

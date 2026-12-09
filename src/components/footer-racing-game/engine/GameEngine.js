@@ -772,6 +772,7 @@ export class GameEngine {
     if (!legacyBestTime || this.elapsedMs < legacyBestTime) setBestTime(this.elapsedMs);
 
     this.audio.playFinish();
+    if (this.medal === "gold") this.audio.playCelebration?.();
     this.onEvent({ type: "finish", position: this.position, racers: this.racers });
     this.emitSnapshot(true);
   }
