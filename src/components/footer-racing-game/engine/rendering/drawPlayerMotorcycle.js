@@ -20,7 +20,7 @@ function getRealisticCockpit() {
   if (realisticCockpit || typeof Image === "undefined") return realisticCockpit;
   realisticCockpit = new Image();
   realisticCockpit.decoding = "async";
-  realisticCockpit.src = "/assets/motogp-cockpit.webp";
+  realisticCockpit.src = "/assets/motogp-cockpit.png";
   return realisticCockpit;
 }
 

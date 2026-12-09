@@ -12,14 +12,14 @@ const ASPECT = OPPONENT_GRID_ROWS / OPPONENT_GRID_COLS;
 // the session — no per-frame procedural redraw, no per-frame allocation.
 const spriteCache = new Map();
 const PHOTO_SPRITE_URLS = [
-  "/assets/opponents/motogp-red.webp",
-  "/assets/opponents/motogp-blue.webp",
-  "/assets/opponents/motogp-gold.webp",
+  "/assets/opponents/motogp-red.png",
+  "/assets/opponents/motogp-blue.png",
+  "/assets/opponents/motogp-gold.png",
 ];
 const START_SPRITE_URLS = [
-  "/assets/opponents/motogp-red-start-clean.webp",
-  "/assets/opponents/motogp-blue-start-clean.webp",
-  "/assets/opponents/motogp-gold-start-clean.webp",
+  "/assets/opponents/motogp-red-start-clean.png",
+  "/assets/opponents/motogp-blue-start-clean.png",
+  "/assets/opponents/motogp-gold-start-clean.png",
 ];
 const photoSprites = [];
 const startSprites = [];

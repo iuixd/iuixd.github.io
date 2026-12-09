@@ -33,7 +33,7 @@ function getTracksideAtlas() {
   if (tracksideAtlas || typeof Image === "undefined") return tracksideAtlas;
   tracksideAtlas = new Image();
   tracksideAtlas.decoding = "async";
-  tracksideAtlas.src = "/assets/trackside-scenery-atlas-v3.webp";
+  tracksideAtlas.src = "/assets/trackside-scenery-atlas-v3.png";
   return tracksideAtlas;
 }
 
@@ -52,7 +52,7 @@ function getCircuitEnvironment() {
   if (circuitEnvironment || typeof Image === "undefined") return circuitEnvironment;
   circuitEnvironment = new Image();
   circuitEnvironment.decoding = "async";
-  circuitEnvironment.src = "/assets/circuit-environment-v2.webp";
+  circuitEnvironment.src = "/assets/circuit-environment-v2.png";
   return circuitEnvironment;
 }
 
@@ -60,7 +60,7 @@ function getSandTerrain() {
   if (sandTerrain || typeof Image === "undefined") return sandTerrain;
   sandTerrain = new Image();
   sandTerrain.decoding = "async";
-  sandTerrain.src = "/assets/circuit-sand-terrain-v1.webp";
+  sandTerrain.src = "/assets/circuit-sand-terrain-v1.png";
   return sandTerrain;
 }
 
@@ -68,7 +68,7 @@ function getCloudLayer() {
   if (cloudLayer || typeof Image === "undefined") return cloudLayer;
   cloudLayer = new Image();
   cloudLayer.decoding = "async";
-  cloudLayer.src = "/assets/raceday-cloud-layer-v2.webp";
+  cloudLayer.src = "/assets/raceday-cloud-layer-v2.png";
   return cloudLayer;
 }
 
@@ -127,7 +127,7 @@ function getFinishGantry() {
   if (finishGantry || typeof Image === "undefined") return finishGantry;
   finishGantry = new Image();
   finishGantry.decoding = "async";
-  finishGantry.src = "/assets/finish-gantry.webp";
+  finishGantry.src = "/assets/finish-gantry.png";
   return finishGantry;
 }
 
