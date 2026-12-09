@@ -38,7 +38,10 @@ export default function TrainParticleMorph({
     let artworkHeight = 1;
     let artworkTop = 0;
     let dpr = 1;
-    let particles = [];
+    // Particles are packed into typed arrays: the draw loop touches ~20k of
+    // them every frame, and flat numeric arrays keep that loop cheap enough
+    // to hold 60fps on mid-range laptops and phones.
+    let field = null;
     let frame = 0;
     let resizeTimer = 0;
     let ready = false;
@@ -225,7 +228,42 @@ export default function TrainParticleMorph({
           });
         }
       }
-      particles = next;
+      field = packField(next);
+    }
+
+    function packField(list) {
+      const count = list.length;
+      const f32 = () => new Float32Array(count);
+      const packed = {
+        count,
+        homeX: f32(), homeY: f32(), dustX: f32(), dustY: f32(),
+        size: f32(), alpha: f32(), organic: f32(),
+        driftCos: f32(), driftSin: f32(), driftCosY: f32(), driftSinY: f32(),
+        alignment: f32(), velocity: f32(), reverse: new Uint8Array(count),
+      };
+      list.forEach((particle, i) => {
+        packed.homeX[i] = particle.homeX;
+        packed.homeY[i] = particle.homeY;
+        packed.dustX[i] = particle.dustX;
+        packed.dustY[i] = particle.dustY;
+        packed.size[i] = particle.size;
+        packed.alpha[i] = particle.alpha;
+        // Stable per-particle radius variation makes the lens boundary dusty
+        // and organic without a visible circular mask. It never changes, so
+        // it is computed once here instead of every frame.
+        packed.organic[i] =
+          Math.sin(particle.phase * 2.7) * 7 +
+          Math.sin(particle.homeX * 0.031 + particle.homeY * 0.023) * 5;
+        // Drift is sin(t + phase); storing sin/cos of the phase lets each frame
+        // compute it with two multiplications via the angle-sum identity.
+        packed.driftCos[i] = Math.cos(particle.phase);
+        packed.driftSin[i] = Math.sin(particle.phase);
+        packed.driftCosY[i] = Math.cos(particle.phase * 1.31);
+        packed.driftSinY[i] = Math.sin(particle.phase * 1.31);
+        packed.alignment[i] = particle.alignment;
+        packed.reverse[i] = particle.reverseReveal ? 1 : 0;
+      });
+      return packed;
     }
 
     function resize() {
@@ -267,43 +305,79 @@ export default function TrainParticleMorph({
       const feather = Math.min(lensFeather, radius * 0.65);
 
       ctx.fillStyle = "oklch(0.8761 0.0758 198.98)";
-      for (const particle of particles) {
-        const dx = particle.homeX - pointer.x;
-        const dy = particle.homeY - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        // Stable per-particle radius variation makes the boundary dusty and
-        // organic without introducing a visible circular mask.
-        const organicRadius = radius +
-          Math.sin(particle.phase * 2.7) * 7 +
-          Math.sin(particle.homeX * 0.031 + particle.homeY * 0.023) * 5;
-        const organicInner = Math.max(0, organicRadius - feather);
-        const edge = clamp((distance - organicInner) / Math.max(feather, 1), 0, 1);
-        const localInfluence = reducedMotion ? 1 : (1 - smoothstep(edge)) * pointer.strength;
+      if (!field) return;
+      const {
+        count, homeX, homeY, dustX, dustY, size, alpha, organic,
+        driftCos, driftSin, driftCosY, driftSinY, alignment, velocity, reverse,
+      } = field;
+      const strength = pointer.strength;
+      const lensActive = !reducedMotion && strength > 0.0005;
+      // organic offsets stay within ±12px, so nothing beyond this reach is touched.
+      const reach = radius + 12;
+      const reachSq = reach * reach;
+      const featherSafe = Math.max(feather, 1);
+      const px = pointer.x;
+      const py = pointer.y;
+      const sinX = Math.sin(time * 0.00032);
+      const cosX = Math.cos(time * 0.00032);
+      const sinY = Math.sin(time * 0.00024);
+      const cosY = Math.cos(time * 0.00024);
+      const zoomed = !reducedMotion && lensZoom !== 1;
+
+      for (let i = 0; i < count; i += 1) {
+        const hx = homeX[i];
+        const hy = homeY[i];
+        let influence = 0;
+        if (lensActive) {
+          const dx = hx - px;
+          const dy = hy - py;
+          const distanceSq = dx * dx + dy * dy;
+          if (distanceSq < reachSq) {
+            const inner = Math.max(0, radius + organic[i] - feather);
+            const edge = clamp((Math.sqrt(distanceSq) - inner) / featherSafe, 0, 1);
+            influence = (1 - smoothstep(edge)) * strength;
+          }
+        }
         const targetAlignment = reducedMotion
           ? 1
-          : particle.reverseReveal
-            ? 1 - localInfluence
-            : localInfluence;
+          : reverse[i] ? 1 - influence : influence;
 
         // Critically damped local spring: each dot independently converges only
         // while its image coordinate lies inside the soft cursor influence.
-        const stiffness = targetAlignment > particle.alignment ? 95 : 42;
-        const damping = targetAlignment > particle.alignment ? 18 : 13;
-        particle.alignmentVelocity += (targetAlignment - particle.alignment) * stiffness * delta;
-        particle.alignmentVelocity *= Math.exp(-damping * delta);
-        particle.alignment = clamp(particle.alignment + particle.alignmentVelocity * delta, 0, 1);
-        const mix = smoothstep(particle.alignment);
+        // Settled dots (the vast majority) skip the integration entirely.
+        let current = alignment[i];
+        let speed = velocity[i];
+        if (current !== targetAlignment || speed !== 0) {
+          const gathering = targetAlignment > current;
+          speed += (targetAlignment - current) * (gathering ? 95 : 42) * delta;
+          speed *= Math.exp(-(gathering ? 18 : 13) * delta);
+          current = clamp(current + speed * delta, 0, 1);
+          if (Math.abs(targetAlignment - current) < 0.0001 && Math.abs(speed) < 0.0001) {
+            current = targetAlignment;
+            speed = 0;
+          }
+          alignment[i] = current;
+          velocity[i] = speed;
+        }
+
+        const mix = smoothstep(current);
         const dustMotion = 1 - mix;
-        const driftX = Math.sin(time * 0.00032 + particle.phase) * 1.65 * dustMotion;
-        const driftY = Math.cos(time * 0.00024 + particle.phase * 1.31) * 1.25 * dustMotion;
-        const zoom = reducedMotion ? 1 : 1 + (lensZoom - 1) * mix;
-        const formedX = pointer.x + (particle.homeX - pointer.x) * zoom;
-        const formedY = pointer.y + (particle.homeY - pointer.y) * zoom;
-        const x = particle.dustX + (formedX - particle.dustX) * mix + driftX;
-        const y = particle.dustY + (formedY - particle.dustY) * mix + driftY;
-        const size = particle.size * (0.66 + mix * 0.62);
-        ctx.globalAlpha = particle.alpha * (0.42 + mix * 0.58);
-        ctx.fillRect(x - size / 2, y - size / 2, size, size);
+        const driftX = (sinX * driftCos[i] + cosX * driftSin[i]) * 1.65 * dustMotion;
+        const driftY = (cosY * driftCosY[i] - sinY * driftSinY[i]) * 1.25 * dustMotion;
+        let formedX = hx;
+        let formedY = hy;
+        if (zoomed) {
+          const zoom = 1 + (lensZoom - 1) * mix;
+          formedX = px + (hx - px) * zoom;
+          formedY = py + (hy - py) * zoom;
+        }
+        const sx = dustX[i];
+        const sy = dustY[i];
+        const x = sx + (formedX - sx) * mix + driftX;
+        const y = sy + (formedY - sy) * mix + driftY;
+        const dotSize = size[i] * (0.66 + mix * 0.62);
+        ctx.globalAlpha = alpha[i] * (0.42 + mix * 0.58);
+        ctx.fillRect(x - dotSize / 2, y - dotSize / 2, dotSize, dotSize);
       }
       ctx.globalAlpha = 1;
     }
@@ -324,7 +398,9 @@ export default function TrainParticleMorph({
       const rect = canvas.getBoundingClientRect();
       pointer.targetX = clamp(event.clientX - rect.left, 0, width);
       pointer.targetY = clamp(event.clientY - rect.top, 0, height);
-      if (!pointer.active) {
+      // Snap only when the lens has fully faded. Re-entering while it is still
+      // dissolving lets it glide to the new spot instead of jumping.
+      if (!pointer.active && pointer.strength < 0.02) {
         pointer.x = pointer.targetX;
         pointer.y = pointer.targetY;
       }
@@ -383,7 +459,7 @@ export default function TrainParticleMorph({
       canvas.removeEventListener("pointerleave", onLeave);
       canvas.removeEventListener("pointercancel", onLeave);
       motionQuery.removeEventListener?.("change", onMotion);
-      particles = [];
+      field = null;
     };
   }, [cropBottom, cropTop, desktopDensity, dissolveDuration, gatherDuration, imageSrc, lensDiameter, lensFeather, lensZoom, mobileDensity, mobileLensDiameter, scatter, topSpace]);
 
