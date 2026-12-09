@@ -42,6 +42,9 @@
     @scroll.window="window.scrollY > 180 ? scrolledFromTop = true : scrolledFromTop = false"
   >
 
+    <!-- Hero background video, declared here so it starts downloading before the JS bundle has
+         loaded. VideoBg.jsx moves this element into the hero; it is never downloaded twice. -->
+    <video id="hero-video-early" src="/src/assets/videoBg.webm" muted autoplay loop playsinline preload="auto" hidden aria-hidden="true"></video>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
