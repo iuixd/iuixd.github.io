@@ -34,7 +34,7 @@ export default function Footer({ withGame = true, gameEnabled = true }) {
         />
         <TrainParticleFooter
           className="footer-particle-layer"
-          imageSrc="/assets/tajmahal-clean-reference.png"
+          imageSrc="/assets/tajmahal-clean-reference.webp"
           desktopDensity={3}
           mobileDensity={4}
         />
