@@ -8,10 +8,10 @@ import myPhoto from "../assets/myPhoto.webp";
 // the swap between them instead of the two ever being visible at once.
 //
 // Horizontal position mirrors .body-container's own width caps (w-full / lg:w-[1000px] /
-// xl:w-[1200px], centered by the flex track below) plus .photo-link's ml offset
-// (mx-[10%] / md:ml-10) — the same layout the hero photo itself uses — so the avatar's left
-// edge lines up with the hero photo at every breakpoint. At md (768-1023px) the 40px offset
-// keeps the avatar's right edge (~80px) clear of the centered nav pill (~111px+).
+// xl:w-[1200px], centered by the flex track below) plus .photo-link's left offset
+// (mx-[10%] / calc(40px+8%)) so the avatar lines up with the hero photo. The exception is
+// md (768-1023px): there calc(40px+8%) would push the avatar into the centered nav pill
+// (~111px+), so it stays at 40px and only matches the hero photo again from lg up.
 export default function HeaderAvatar() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -20,7 +20,7 @@ export default function HeaderAvatar() {
       <div className="min-[360px]:w-full md:w-full lg:w-[1000px] xl:w-[1200px]">
         <Link
           to="/"
-          className="header-avatar-link min-[360px]:ml-[10%] md:ml-10"
+          className="header-avatar-link min-[360px]:ml-[10%] md:ml-10 lg:ml-[calc(40px+8%)]"
           aria-label="Go to homepage"
         >
           <motion.img

@@ -41,7 +41,7 @@ const Contact = () => {
                 </svg>
               </Link>
             </div>
-            <section className="flex flex-col text-turquoise-900 font-medium w-full h-fit px-[20%] max-[540px]:px-[12%] max-[540px]:mt-[30px]">
+            <section className="flex flex-col text-turquoise-900 font-medium w-full h-fit px-[20%] max-[540px]:px-[12%]">
               <div className="flex flex-col justify-center items-center">
                 <Reveal>
                   <h1 className="flex 
