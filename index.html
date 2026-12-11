@@ -29,10 +29,10 @@
       gtag('config', 'G-GPVJWRX4BW', { anonymize_ip: true });
     </script>
     
-    <script type="module" crossorigin src="/assets/index-CcsG7sbe.js"></script>
+    <script type="module" crossorigin src="/assets/index-nWE7F9RX.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-dQk0gtQ5.js">
     <link rel="modulepreload" crossorigin href="/assets/motion-C7l4GsUI.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-BJ24f09L.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cub6Se3x.css">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   </head>
   <body class="set-base-style" 
@@ -48,8 +48,13 @@
   >
 
     <!-- Hero background video, declared here so it starts downloading before the JS bundle has
-         loaded. VideoBg.jsx moves this element into the hero; it is never downloaded twice. -->
-    <video id="hero-video-early" src="/assets/videoBg-B9J-5ClY.webm" muted autoplay loop playsinline preload="auto" hidden aria-hidden="true"></video>
-    <div id="root"></div>
+         loaded. VideoBg.jsx moves this element into the hero; it is never downloaded twice.
+         Phones (< 768px) get a lighter portrait crop: they only ever show the centre of the
+         frame, so the full 1280x720 file would be ~3x the data for pixels that are cropped away. -->
+    <video id="hero-video-early" muted autoplay loop playsinline preload="auto" hidden aria-hidden="true">
+      <source src="/assets/videoBg-mobile-HlLu3tZP.webm" type="video/webm" media="(max-width: 767px)">
+      <source src="/assets/videoBg-B9J-5ClY.webm" type="video/webm">
+    </video>
+    <div id="root"></div>
   </body>
 </html>
