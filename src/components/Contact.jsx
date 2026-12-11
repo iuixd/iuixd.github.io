@@ -48,7 +48,7 @@ const Contact = () => {
                   min-md:w-[400px] min-lg:w-[288] 
                   h-[122px] 
                   min-md:ml-[160px] max-sm:ml-[0px] 
-                  mb-16 pt-[87px] pl-[33px] max-[540px]:pt-[98px] max-[540px]:pl-[46px] font-extrabold text-7xl max-[540px]:text-5xl text-white bg-[url('../assets/bauhas-shape.webp')] bg-no-repeat bg-left min-[200px]:text-shadow-md min-md:text-shadow-lg">
+                  max-md:mt-6 mb-16 pt-[87px] pl-[33px] max-[540px]:pt-[98px] max-[540px]:pl-[46px] font-extrabold text-7xl max-[540px]:text-5xl text-white bg-[url('../assets/bauhas-shape.webp')] bg-no-repeat bg-left min-[200px]:text-shadow-md min-md:text-shadow-lg">
                     Contact
                   </h1>
                 </Reveal>
