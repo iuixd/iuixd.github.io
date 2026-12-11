@@ -38,7 +38,11 @@ const Hero = () => {
       { rootMargin: "-74px 0px 0px 0px", threshold: 0 }
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      // Leaving Home: next arrival starts with the photo in the hero, not mid-header.
+      setAvatarMode("hero");
+    };
   }, [setAvatarMode]);
 
   return (

@@ -112,32 +112,26 @@ const Navbar = () => {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Brighter pill once the page has scrolled past the hero area.
+  const [scrolledFromTop, setScrolledFromTop] = useState(() => window.scrollY > 180);
+  useEffect(() => {
+    const onScroll = () => setScrolledFromTop(window.scrollY > 180);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [location.pathname]);
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
   return (
     <>
-    {showHeaderAvatar && <HeaderAvatar />}
+    {showHeaderAvatar && <HeaderAvatar morph={isHome} />}
     <nav
-      className={`nav-container transition-all duration-300 ease-in-out z-[200] ${
+      className={`nav-container md:max-lg:pl-24 z-[200] ${
         isMenuOpen ? "max-md:z-[200]" : "max-md:z-3"
       } `}
-      x-data="{ scrolledFromTop: false }"
-      x-init="
-        window.addEventListener('scroll', () => {
-          scrolledFromTop = window.scrollY > 180;
-        });
-      "
-      x-bind:class="$store.page.name === 'home' 
-        ? (scrolledFromTop 
-          ? (window.innerWidth >= 768 
-            ? 'pl-[96px]' 
-            : 'pl-auto')
-          : 'md:pl-auto') 
-        : (window.innerWidth >= 768 
-            ? 'pl-[96px]' 
-            : 'pl-auto')"
       role="navigation"
       aria-label="Main navigation"
       aria-labelledby="main-navigation-label"
@@ -154,8 +148,11 @@ const Navbar = () => {
             aria-label="Main navigation"
             className={`relative nav-menubar ${
               isMenuOpen ? "max-md:flex" : "max-md:hidden"
-            } max-md:mr-[16px] max-md:mt-[50px] max-md:flex-col max-md:w-[300px] w-auto md:flex-row`}
-            x-bind:class="{'bg-[linear-gradient(153deg,_rgba(255,_255,_255,_0.10)_0%,_rgba(255,_255,_255,_0.00)_100%)]': !scrolledFromTop, 'bg-[linear-gradient(153deg,_rgba(255,_255,_255,_0.50)_0%,_rgba(255,_255,_255,_0.00)_100%)]': scrolledFromTop}"
+            } max-md:mr-[16px] max-md:mt-[50px] max-md:flex-col max-md:w-[300px] w-auto md:flex-row ${
+              scrolledFromTop
+                ? "bg-[linear-gradient(153deg,_rgba(255,_255,_255,_0.50)_0%,_rgba(255,_255,_255,_0.00)_100%)]"
+                : "bg-[linear-gradient(153deg,_rgba(255,_255,_255,_0.10)_0%,_rgba(255,_255,_255,_0.00)_100%)]"
+            }`}
           >
             {navItems.map((item) => (
               <li
@@ -202,8 +199,6 @@ const Navbar = () => {
                   top: "12px",
                 }}
                 className="nav-active-itembg"
-                layout
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 role="none"
               />
             )}
