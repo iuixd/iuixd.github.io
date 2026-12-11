@@ -16,7 +16,9 @@ export default function TrainParticleMorph({
   lensZoom = 1,
   topSpace = 50,
   cropTop = 0.015,
-  cropBottom = 0.86,
+  // Ends at the Taj's platform base (~84% of the photo); the garden/pool below rendered as
+  // a sparse, broken band under the monument.
+  cropBottom = 0.84,
   gatherDuration = 480,
   dissolveDuration = 680,
 }) {
@@ -50,6 +52,31 @@ export default function TrainParticleMorph({
     let reducedMotion = motionQuery.matches;
     let previousTime = performance.now();
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, targetStrength: 0, active: false };
+
+    // B. Round, anti-aliased dots: one small radial sprite per tone band, rendered
+    // once and scaled per dot. Used only for monument dots that are forming or
+    // formed under the lens; scattered dust keeps cheap square fills.
+    const SPRITE_SIZE = 24;
+    const spriteColors = [
+      "oklch(0.70 0.085 199)",
+      "oklch(0.79 0.08 199)",
+      "oklch(0.88 0.065 199)",
+      "oklch(0.93 0.045 199)",
+    ];
+    const sprites = spriteColors.map((color) => {
+      const sprite = document.createElement("canvas");
+      sprite.width = SPRITE_SIZE;
+      sprite.height = SPRITE_SIZE;
+      const sctx = sprite.getContext("2d");
+      const c = SPRITE_SIZE / 2;
+      const gradient = sctx.createRadialGradient(c, c, 0, c, c, c);
+      gradient.addColorStop(0, color);
+      gradient.addColorStop(0.55, color);
+      gradient.addColorStop(1, "transparent");
+      sctx.fillStyle = gradient;
+      sctx.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+      return sprite;
+    });
 
     function buildParticles() {
       const source = document.createElement("canvas");
@@ -90,8 +117,12 @@ export default function TrainParticleMorph({
       }
       const skyLuma = skySamples ? skyTotal / skySamples : 160;
 
-      for (let y = gap / 2; y < artworkHeight; y += gap) {
-        for (let x = gap / 2; x < width; x += gap) {
+      for (let gy = gap / 2; gy < artworkHeight; gy += gap) {
+        for (let gx = gap / 2; gx < width; gx += gap) {
+          // Jitter each sample by up to a quarter cell: enough to break the rigid
+          // screen-door grid, small enough to keep spacing even (no clumps/holes).
+          const x = clamp(gx + (Math.random() - 0.5) * gap * 0.5, 0, width - 1);
+          const y = clamp(gy + (Math.random() - 0.5) * gap * 0.5, 0, artworkHeight - 1);
           const ix = Math.floor(x);
           const iy = Math.floor(y);
           const index = (iy * width + ix) * 4;
@@ -119,8 +150,9 @@ export default function TrainParticleMorph({
             nx > 0.255 && nx < 0.33 && ny > 0.31 && ny < 0.84;
           const rightRearMinaret =
             nx > 0.67 && nx < 0.745 && ny > 0.31 && ny < 0.84;
+          // Runs to the artwork's bottom edge so the full platform is drawn.
           const architecturalBase =
-            nx > 0.075 && nx < 0.925 && ny > 0.7 && ny < 0.9;
+            nx > 0.075 && nx < 0.925 && ny > 0.7;
           const inTajSilhouette =
             centralBuilding ||
             leftFrontMinaret ||
@@ -129,16 +161,30 @@ export default function TrainParticleMorph({
             rightRearMinaret ||
             architecturalBase;
           const brighterThanSky = (luma - skyLuma) / 88;
-          const energy = clamp(Math.max(brighterThanSky, edge), 0, 1);
+          let energy = clamp(Math.max(brighterThanSky, edge), 0, 1);
           const isMasonry = luma > skyLuma + 18;
           const isArchitecturalEdge = edge > 0.2 && luma > skyLuma - 8;
-          if (
+          // The platform (plinth) band. In the photo, dark cypress trees and visitors
+          // stand in front of it, which would punch holes in the base; inside this band
+          // those pixels become slightly dimmer, sparser masonry so the base reads solid.
+          const inPlatform = nx > 0.104 && nx < 0.904 && ny > 0.89;
+          const rejected =
             data[index + 3] < 16 ||
             !inTajSilhouette ||
             (!isMasonry && !isArchitecturalEdge) ||
-            energy < 0.08
-          ) continue;
-          if (Math.random() > 0.54 + energy * 0.36) continue;
+            energy < 0.08;
+          if (rejected) {
+            if (!inPlatform) continue;
+            energy = 0.3 + Math.random() * 0.15;
+            if (Math.random() > 0.7) continue;
+          } else if (Math.random() > 0.8 + energy * 0.2) continue;
+          // Stipple tone: how bright the marble is relative to the sky (gamma-lifted
+          // so mid-tones keep detail), or edge strength for carved lines. It drives
+          // dot size, opacity and lightness, like a stipple engraving.
+          const masonryTone = clamp((luma - skyLuma) / Math.max(1, 255 - skyLuma), 0, 1);
+          const tone = rejected
+            ? energy
+            : clamp(Math.max(Math.pow(masonryTone, 0.75), edge * 0.7), 0.12, 1);
 
           const positionedY = y + artworkTop;
           const centerX = width * 0.5;
@@ -156,8 +202,9 @@ export default function TrainParticleMorph({
             phase: Math.random() * Math.PI * 2,
             delay: Math.random() * 0.28,
             energy,
-            size: 0.42 + energy * 0.68,
-            alpha: 0.2 + energy * 0.76,
+            size: 0.5 + tone * 0.95,
+            alpha: 0.24 + tone * 0.6,
+            tone,
             alignment: reducedMotion ? 1 : 0,
             alignmentVelocity: 0,
           });
@@ -223,6 +270,7 @@ export default function TrainParticleMorph({
             // The caption intentionally behaves opposite to the monument: it
             // is assembled at rest and disperses locally beneath the lens.
             reverseReveal: true,
+            tone: -1,
             alignment: 1,
             alignmentVelocity: 0,
           });
@@ -240,6 +288,7 @@ export default function TrainParticleMorph({
         size: f32(), alpha: f32(), organic: f32(),
         driftCos: f32(), driftSin: f32(), driftCosY: f32(), driftSinY: f32(),
         alignment: f32(), velocity: f32(), reverse: new Uint8Array(count),
+        tone: f32(),
       };
       list.forEach((particle, i) => {
         packed.homeX[i] = particle.homeX;
@@ -262,6 +311,7 @@ export default function TrainParticleMorph({
         packed.driftSinY[i] = Math.sin(particle.phase * 1.31);
         packed.alignment[i] = particle.alignment;
         packed.reverse[i] = particle.reverseReveal ? 1 : 0;
+        packed.tone[i] = particle.tone ?? -1;
       });
       return packed;
     }
@@ -308,7 +358,7 @@ export default function TrainParticleMorph({
       if (!field) return;
       const {
         count, homeX, homeY, dustX, dustY, size, alpha, organic,
-        driftCos, driftSin, driftCosY, driftSinY, alignment, velocity, reverse,
+        driftCos, driftSin, driftCosY, driftSinY, alignment, velocity, reverse, tone,
       } = field;
       const strength = pointer.strength;
       const lensActive = !reducedMotion && strength > 0.0005;
@@ -377,7 +427,20 @@ export default function TrainParticleMorph({
         const y = sy + (formedY - sy) * mix + driftY;
         const dotSize = size[i] * (0.66 + mix * 0.62);
         ctx.globalAlpha = alpha[i] * (0.42 + mix * 0.58);
-        ctx.fillRect(x - dotSize / 2, y - dotSize / 2, dotSize, dotSize);
+        const dotTone = tone[i];
+        if (dotTone >= 0 && mix > 0.35) {
+          // The sprite's soft rim makes it read smaller than its box; scale to match.
+          const spriteSize = dotSize * 1.4;
+          ctx.drawImage(
+            sprites[Math.min(3, (dotTone * 4) | 0)],
+            x - spriteSize / 2,
+            y - spriteSize / 2,
+            spriteSize,
+            spriteSize
+          );
+        } else {
+          ctx.fillRect(x - dotSize / 2, y - dotSize / 2, dotSize, dotSize);
+        }
       }
       ctx.globalAlpha = 1;
     }
