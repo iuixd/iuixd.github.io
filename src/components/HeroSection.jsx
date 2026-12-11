@@ -74,7 +74,7 @@ const Hero = () => {
       <p className="hero-content">
         I also explore Vibe Coding, blending creativity with code to shape interactive and expressive digital experiences.
       </p>
-      <div className="min-[360px]:mx-[10%] md:mx-24 lg:mx-10 min-[360px]:w-[80%] md:w-[620px] lg:w-auto px-0 py-4 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="min-[360px]:mx-[10%] md:mx-10 min-[360px]:w-[80%] md:w-auto px-0 py-4 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <SocialLinks />
         <div className="flex flex-col sm:flex-row gap-3">
           <MiniProjectCard

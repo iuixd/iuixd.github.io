@@ -9,14 +9,9 @@ import myPhoto from "../assets/myPhoto.webp";
 //
 // Horizontal position mirrors .body-container's own width caps (w-full / lg:w-[1000px] /
 // xl:w-[1200px], centered by the flex track below) plus .photo-link's ml offset
-// (mx-[10%] / lg:ml-10) — the same layout the hero photo itself uses — so the avatar's left
-// edge lines up exactly with the hero position at every width where that's actually safe.
-// The one exception is md-only (768-1023px): .body-container has no extra centering offset
-// there yet, so mirroring ml-24 exactly would land the avatar past where the nav's own
-// pl-[96px] gap ends, overlapping the centered nav pill (verified: nav pill's left edge is
-// only ~111-162px there, vs. ml-24 putting the avatar's right edge at ~162-174px). ml-[15px]
-// keeps it safely inside that reserved gap at this one width band; every other breakpoint
-// (mobile and lg/xl) already has enough natural clearance to match the hero position exactly.
+// (mx-[10%] / md:ml-10) — the same layout the hero photo itself uses — so the avatar's left
+// edge lines up with the hero photo at every breakpoint. At md (768-1023px) the 40px offset
+// keeps the avatar's right edge (~80px) clear of the centered nav pill (~111px+).
 export default function HeaderAvatar() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -25,7 +20,7 @@ export default function HeaderAvatar() {
       <div className="min-[360px]:w-full md:w-full lg:w-[1000px] xl:w-[1200px]">
         <Link
           to="/"
-          className="header-avatar-link min-[360px]:ml-[10%] md:ml-[15px] lg:ml-10"
+          className="header-avatar-link min-[360px]:ml-[10%] md:ml-10"
           aria-label="Go to homepage"
         >
           <motion.img

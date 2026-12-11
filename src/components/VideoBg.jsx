@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import videoBg from '../assets/videoBg.webm';
+import videoBgMobile from '../assets/videoBg-mobile.webm';
 
 // index.html declares the hero video (#hero-video-early) so the browser starts downloading it
 // while the JS bundle is still loading, instead of only once React renders the hero. The
@@ -31,7 +32,11 @@ const VideoBg = () => {
   return (
     <div ref={wrapperRef} className="video-bg-wrapper" aria-hidden="true">
       {!earlyVideo && (
-        <video src={videoBg} autoPlay loop muted playsInline className="video-bg"></video>
+        <video autoPlay loop muted playsInline className="video-bg">
+          {/* Same phone/desktop split as the early element in index.html. */}
+          <source src={videoBgMobile} type="video/webm" media="(max-width: 767px)" />
+          <source src={videoBg} type="video/webm" />
+        </video>
       )}
     </div>
   );

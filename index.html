@@ -43,8 +43,13 @@
   >
 
     <!-- Hero background video, declared here so it starts downloading before the JS bundle has
-         loaded. VideoBg.jsx moves this element into the hero; it is never downloaded twice. -->
-    <video id="hero-video-early" src="/src/assets/videoBg.webm" muted autoplay loop playsinline preload="auto" hidden aria-hidden="true"></video>
+         loaded. VideoBg.jsx moves this element into the hero; it is never downloaded twice.
+         Phones (< 768px) get a lighter portrait crop: they only ever show the centre of the
+         frame, so the full 1280x720 file would be ~3x the data for pixels that are cropped away. -->
+    <video id="hero-video-early" muted autoplay loop playsinline preload="auto" hidden aria-hidden="true">
+      <source src="/src/assets/videoBg-mobile.webm" type="video/webm" media="(max-width: 767px)">
+      <source src="/src/assets/videoBg.webm" type="video/webm">
+    </video>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
