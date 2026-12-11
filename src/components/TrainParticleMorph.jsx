@@ -46,6 +46,11 @@ export default function TrainParticleMorph({
     let field = null;
     let frame = 0;
     let resizeTimer = 0;
+    // Touch: a tap reveals and lingers; press-and-hold attaches the lens to the finger.
+    const TOUCH_HOLD_MS = 250;
+    const TOUCH_LINGER_MS = 2500;
+    const TOUCH_SLOP_PX = 10;
+    const touch = { holdTimer: 0, lingerTimer: 0, held: false, startX: 0, startY: 0 };
     let ready = false;
     let visible = true;
     let disposed = false;
@@ -351,7 +356,8 @@ export default function TrainParticleMorph({
         (1 - Math.exp(-delta * (4300 / strengthDuration)));
 
       const diameter = width < 768 ? mobileLensDiameter : lensDiameter;
-      const radius = Math.min(diameter / 2, width * 0.34);
+      // Phones get a ~40% wider lens so a tap reveals a meaningful part of the Taj.
+      const radius = Math.min(diameter / 2, width * (width < 768 ? 0.48 : 0.34));
       const feather = Math.min(lensFeather, radius * 0.65);
 
       ctx.fillStyle = "oklch(0.8761 0.0758 198.98)";
@@ -471,11 +477,70 @@ export default function TrainParticleMorph({
       pointer.targetStrength = 1;
     }
     function onMove(event) {
-      if (!reducedMotion && !(event.pointerType === "touch" && event.buttons === 0)) updatePointer(event);
+      if (reducedMotion) return;
+      if (event.pointerType !== "touch") {
+        updatePointer(event);
+        return;
+      }
+      if (touch.held) {
+        updatePointer(event);
+      } else if (
+        Math.hypot(event.clientX - touch.startX, event.clientY - touch.startY) > TOUCH_SLOP_PX
+      ) {
+        // Moved before the hold registered: it's a swipe, so let the page scroll.
+        clearTimeout(touch.holdTimer);
+      }
     }
     function onLeave() {
       pointer.active = false;
       pointer.targetStrength = 0;
+    }
+    function onPointerEnter(event) {
+      if (event.pointerType !== "touch") updatePointer(event);
+    }
+    function onPointerDown(event) {
+      if (event.pointerType !== "touch") {
+        updatePointer(event);
+        return;
+      }
+      if (reducedMotion) return;
+      clearTimeout(touch.lingerTimer);
+      clearTimeout(touch.holdTimer);
+      touch.held = false;
+      touch.startX = event.clientX;
+      touch.startY = event.clientY;
+      updatePointer(event);
+      touch.holdTimer = setTimeout(() => {
+        touch.held = true;
+      }, TOUCH_HOLD_MS);
+    }
+    function endTouch(linger) {
+      clearTimeout(touch.holdTimer);
+      clearTimeout(touch.lingerTimer);
+      touch.held = false;
+      if (linger) touch.lingerTimer = setTimeout(onLeave, TOUCH_LINGER_MS);
+      else onLeave();
+    }
+    function onPointerUp(event) {
+      // Tap or end of a hold-drag: keep the revealed area for a moment, then dissolve.
+      if (event.pointerType === "touch") endTouch(true);
+    }
+    function onPointerCancel(event) {
+      // The browser took the gesture over for scrolling: dissolve right away.
+      if (event.pointerType === "touch") endTouch(false);
+      else onLeave();
+    }
+    function onPointerLeave(event) {
+      // Touch pointers "leave" after every lift; the up/cancel handlers own touch.
+      if (event.pointerType !== "touch") onLeave();
+    }
+    function onTouchMove(event) {
+      // While the lens is held, the finger explores the Taj instead of scrolling.
+      if (touch.held && event.cancelable) event.preventDefault();
+    }
+    function onContextMenu(event) {
+      // Stop the long-press menu from interrupting a hold-drag.
+      if (touch.held) event.preventDefault();
     }
     function onMotion(event) {
       reducedMotion = event.matches;
@@ -503,11 +568,14 @@ export default function TrainParticleMorph({
     image.src = imageSrc;
     resizeObserver.observe(wrapper);
     visibilityObserver.observe(wrapper);
-    canvas.addEventListener("pointerenter", updatePointer, { passive: true });
+    canvas.addEventListener("pointerenter", onPointerEnter, { passive: true });
     canvas.addEventListener("pointermove", onMove, { passive: true });
-    canvas.addEventListener("pointerdown", updatePointer, { passive: true });
-    canvas.addEventListener("pointerleave", onLeave, { passive: true });
-    canvas.addEventListener("pointercancel", onLeave, { passive: true });
+    canvas.addEventListener("pointerdown", onPointerDown, { passive: true });
+    canvas.addEventListener("pointerup", onPointerUp, { passive: true });
+    canvas.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    canvas.addEventListener("pointercancel", onPointerCancel, { passive: true });
+    canvas.addEventListener("touchmove", onTouchMove, { passive: false });
+    canvas.addEventListener("contextmenu", onContextMenu);
     motionQuery.addEventListener?.("change", onMotion);
 
     return () => {
@@ -516,11 +584,16 @@ export default function TrainParticleMorph({
       clearTimeout(resizeTimer);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
-      canvas.removeEventListener("pointerenter", updatePointer);
+      clearTimeout(touch.holdTimer);
+      clearTimeout(touch.lingerTimer);
+      canvas.removeEventListener("pointerenter", onPointerEnter);
       canvas.removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("pointerdown", updatePointer);
-      canvas.removeEventListener("pointerleave", onLeave);
-      canvas.removeEventListener("pointercancel", onLeave);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
+      canvas.removeEventListener("pointercancel", onPointerCancel);
+      canvas.removeEventListener("touchmove", onTouchMove);
+      canvas.removeEventListener("contextmenu", onContextMenu);
       motionQuery.removeEventListener?.("change", onMotion);
       field = null;
     };
@@ -528,7 +601,7 @@ export default function TrainParticleMorph({
 
   return (
     <div ref={wrapperRef} className={className} style={{ width: "100%", height: "auto", overflow: "hidden", background: "transparent" }}>
-      <canvas ref={canvasRef} role="img" aria-label={alt} style={{ display: "block", width: "100%", height: "auto", background: "transparent", touchAction: "pan-y" }} />
+      <canvas ref={canvasRef} role="img" aria-label={alt} style={{ display: "block", width: "100%", height: "auto", background: "transparent", touchAction: "pan-y", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }} />
     </div>
   );
 }
