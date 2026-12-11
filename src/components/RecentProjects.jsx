@@ -89,7 +89,7 @@ const RecentProjects = () => {
               </Link>
             </div>
 
-            <section className="flex h-full max-md:pl-[52px] max-md:pr-[20px] md:pl-[120px]">
+            <section className="flex h-full pl-[52px] min-[360px]:pl-[calc(10%+20px)] max-md:pr-[20px] md:pl-[60px] lg:pl-[calc(60px+8%)]">
               <ol className="h-full min-w-0 border-s border-turquoise-900/25">
                 <li className="ml-6 sm:ml-10 md:ml-22 font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
                   <Reveal>

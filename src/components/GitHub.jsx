@@ -70,9 +70,9 @@ const GitHub = () => {
               </Link>
             </div>
             
-            <section className="flex h-full max-md:pl-[52px] max-md:pr-[20px] md:pl-[120px] pr-4 md:pr-0 pb-16">
+            <section className="flex h-full pl-[52px] min-[360px]:pl-[calc(10%+20px)] max-md:pr-[20px] md:pl-[60px] lg:pl-[calc(60px+8%)] pr-4 md:pr-0 pb-16">
               <ol className="h-full w-full">
-                <li className="ml-0 md:ml-22 font-extrabold text-5xl md:text-7xl mb-4 md:mb-0 text-white">
+                <li className="ml-0 md:ml-22 max-md:mt-6 font-extrabold text-5xl md:text-7xl mb-4 md:mb-0 text-white">
                   <Reveal>
                     GitHub <br />
                     <span className="opacity-60">Repos</span>
