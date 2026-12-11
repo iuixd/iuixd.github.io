@@ -372,15 +372,16 @@
     @apply static flex flex-col min-[300px]:w-full md:w-full lg:w-[1000px] xl:w-[1200px] text-white;
   }
 
-  /* Sub-page titles must clear the fixed 74px header (avatar + menu button). Below md, where
-     the back-link is hidden and the title is the first thing on the page, 112px = 74px header
-     + ~38px breathing room, matching the rhythm desktop gets from the back-link row. */
+  /* Content starts 100px down at every width: the back-link is the first row (26px below the
+     fixed 74px header), and the page title follows it, so nothing sits under the header. */
   .sub-content-wrapper {
-    @apply flex flex-col w-full h-fit py-[100px] max-md:pt-[112px] bg-turquoise-400/40;
+    @apply flex flex-col w-full h-fit py-[100px] bg-turquoise-400/40;
   }
 
+  /* Centred on the content's left edge (mobile pl-[52px] / desktop pl-[120px]), so on Recent
+     Projects it sits exactly on top of the timeline line. */
   .sub-backhome-link {
-    @apply max-md:hidden flex w-10 h-10 md:ml-[100px] items-center justify-center bg-turquoise-100/40 hover:bg-turquoise-100/60 rounded-full transition-colors duration-150 ease-in-out cursor-pointer;
+    @apply flex w-10 h-10 max-md:ml-[32px] md:ml-[100px] items-center justify-center bg-turquoise-100/40 hover:bg-turquoise-100/60 rounded-full transition-colors duration-150 ease-in-out cursor-pointer;
   }
 
   .hero-heading {

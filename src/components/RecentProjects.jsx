@@ -89,8 +89,8 @@ const RecentProjects = () => {
               </Link>
             </div>
 
-            <section className="flex h-full max-md:pl-[52px] md:pl-[120px] ">
-              <ol className="h-full border-s border-turquoise-500">
+            <section className="flex h-full max-md:pl-[52px] max-md:pr-[20px] md:pl-[120px]">
+              <ol className="h-full min-w-0 border-s border-turquoise-900/25">
                 <li className="ml-6 sm:ml-10 md:ml-22 font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
                   <Reveal>
                     <h1>
@@ -101,7 +101,7 @@ const RecentProjects = () => {
                 </li>
                 <li className="mb-8">
                   <div className="flex-start flex items-center pt-8">
-                    <div className="-ms-[7px] me-0 h-[12px] w-[12px] rounded-full bg-turquoise-700/30 border-3 border-turquoise-300/30"></div>
+                    <div className="-ms-[7px] me-0 h-[12px] w-[12px] rounded-full bg-turquoise-700/50 border-3 border-turquoise-300/50"></div>
                     <p className="flex mx-6 text-sm text-turquoise-900/70">
                       2027
                     </p>
@@ -116,7 +116,7 @@ const RecentProjects = () => {
                         </p>
                       </Reveal>
 
-                      <div className="flex flex-col sm:flex-row flex-wrap gap-6">
+                      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-6 max-sm:w-full max-sm:pl-6">
                         <Reveal {...CARD_REVEAL} delay={CARD_STAGGER[0]} fullWidth={false} className="flex">
                           <TimelineProjectCard
                             href="https://www.dropbox.com/scl/fo/isikk6my22lzqnw2tzxda/AEFtgbLjJAQuiSXxVpZ-Yb8?rlkey=u3enr6rybf70auoxoz5in5w35&st=wrhftls0&dl=0"
@@ -206,6 +206,7 @@ const RecentProjects = () => {
                         2025
                       </p>
 
+                      <div className="max-sm:w-full max-sm:pl-6">
                       <TimelineProjectCard
                         href="https://leakshield.lovable.app/"
                         thumbnail={thumbnailLeakShield}
@@ -214,6 +215,7 @@ const RecentProjects = () => {
                         date="Jul 2025"
                         idPrefix="2025"
                       />
+                      </div>
                     </div>
                   </Reveal>
                 </li>
