@@ -55,7 +55,10 @@
 
   /* The hero owns its height (content + padding); the video only fills it. */
   .hero-section {
-    @apply relative min-[360px]:pt-24 md:pt-40 min-[300px]:pb-14 md:pb-20;
+    @apply relative flex flex-col justify-center min-[360px]:pt-24 md:pt-30 min-[1600px]:pt-40 min-[300px]:pb-14 md:pb-20;
+    /* Never shorter than the full-bleed 16:9 video (100vw wide => 56.25vw tall), so
+       object-cover never crops it vertically; taller content still grows the hero. */
+    min-height: 56.25vw;
   }
 
   /* Covers the hero's full height and bleeds to the viewport edges even though the hero
@@ -278,7 +281,10 @@
      even while the header-state transition hides the image inside it, so the heading/body
      text below never shifts when the photo swaps to the sticky header and back. */
   .photo-link {
-    @apply relative z-100 block w-24 h-24 min-[360px]:mx-[10%] md:mx-24 lg:mx-24;
+    @apply relative z-100 block min-[360px]:mx-[10%] md:mx-24 lg:mx-10;
+    /* Fluid: 56px on phones, ~72px on tablets, ~96px at 1440px, 112px from ~1800px. */
+    width: clamp(56px, 40px + 4vw, 112px);
+    height: clamp(56px, 40px + 4vw, 112px);
   }
 
   .body-wrapper {
@@ -375,15 +381,20 @@
   }
 
   .hero-heading {
-    @apply min-[360px]:mx-[10%] md:mx-24 lg:mx-24 min-[360px]:w-[80%] md:w-[620px] lg:w-[750px] xl:w-[950px] px-0 py-4 min-[360px]:text-[1.6rem] sm:text-[2rem] md:text-[2rem] lg:text-[2.8rem] xl:text-[3.2rem] font-medium leading-[1.1em] text-shadow-md md:text-shadow-lg;
+    @apply min-[360px]:mx-[10%] md:mx-24 lg:mx-10 min-[360px]:w-[80%] md:w-[620px] lg:w-auto px-0 py-4 font-medium leading-[1.1em] text-shadow-md md:text-shadow-lg;
+    /* Fluid: 1.6rem on phones, ~2.6rem at a 1440px laptop, 3.2rem from ~1920px. */
+    font-size: clamp(1.6rem, 0.8rem + 2vw, 3.2rem);
   }
 
   .hero-heading span {
-    @apply inline-block min-[360px]:text-[3.5rem] sm:text-[5rem] md:text-[5rem] lg:text-[5rem] xl:text-[8rem] leading-[0] text-shadow-none;
+    @apply inline-block leading-[0] text-shadow-none;
+    font-size: 2.4em; /* scales with the fluid heading */
   }
 
   .hero-content {
-    @apply min-[360px]:mx-[10%] md:mx-24 lg:mx-24 min-[360px]:w-[80%] md:w-[620px] lg:w-[750px] xl:w-[950px] px-0 py-4 font-normal sm:text-[1rem] md:text-[1.2rem] lg:text-[1.3rem] xl:text-[1.5rem] text-shadow-md md:text-shadow-lg;
+    @apply min-[360px]:mx-[10%] md:mx-24 lg:mx-10 min-[360px]:w-[80%] md:w-[620px] lg:w-auto px-0 py-4 font-normal text-shadow-md md:text-shadow-lg;
+    /* Fluid: 1rem on small screens, ~1.2rem at a 1440px laptop, 1.5rem from ~1920px. */
+    font-size: clamp(1rem, 0.3rem + 1vw, 1.5rem);
   }
 
   .hero-content-link {

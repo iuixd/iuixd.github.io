@@ -9,7 +9,7 @@ import myPhoto from "../assets/myPhoto.webp";
 //
 // Horizontal position mirrors .body-container's own width caps (w-full / lg:w-[1000px] /
 // xl:w-[1200px], centered by the flex track below) plus .photo-link's ml offset
-// (mx-[10%] / lg:ml-24) — the same layout the hero photo itself uses — so the avatar's left
+// (mx-[10%] / lg:ml-10) — the same layout the hero photo itself uses — so the avatar's left
 // edge lines up exactly with the hero position at every width where that's actually safe.
 // The one exception is md-only (768-1023px): .body-container has no extra centering offset
 // there yet, so mirroring ml-24 exactly would land the avatar past where the nav's own
@@ -25,7 +25,7 @@ export default function HeaderAvatar() {
       <div className="min-[360px]:w-full md:w-full lg:w-[1000px] xl:w-[1200px]">
         <Link
           to="/"
-          className="header-avatar-link min-[360px]:ml-[10%] md:ml-[15px] lg:ml-24"
+          className="header-avatar-link min-[360px]:ml-[10%] md:ml-[15px] lg:ml-10"
           aria-label="Go to homepage"
         >
           <motion.img
