@@ -47,7 +47,7 @@ export default function TrainParticleMorph({
     let frame = 0;
     let resizeTimer = 0;
     // Touch: a tap reveals and lingers; press-and-hold attaches the lens to the finger.
-    const TOUCH_HOLD_MS = 250;
+    const TOUCH_HOLD_MS = 120;
     const TOUCH_LINGER_MS = 2500;
     const TOUCH_SLOP_PX = 10;
     const touch = { holdTimer: 0, lingerTimer: 0, held: false, startX: 0, startY: 0 };
