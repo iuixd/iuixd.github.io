@@ -1,4 +1,4 @@
-import { createHashRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createHashRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom";
 import Home from "./components/Home";
 import { lazy, Suspense } from "react";
 import { MotionConfig } from "framer-motion";
@@ -16,6 +16,9 @@ const Layout = () => (
   <AvatarProvider>
     <Navbar />
     <Outlet />
+    {/* New navigations (links, back-to-home button) open at the top of the page;
+        browser Back/Forward return to where the visitor left off. */}
+    <ScrollRestoration />
   </AvatarProvider>
 );
 
