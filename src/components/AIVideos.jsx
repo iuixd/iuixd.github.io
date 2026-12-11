@@ -41,16 +41,16 @@ const AIVideos = () => {
               </Link>
             </div>
             
-            <section className="flex h-full pl-[52px] min-[360px]:pl-[calc(10%+20px)] max-md:pr-[20px] md:pl-[60px] lg:pl-[calc(60px+8%)] pr-4 md:pr-0 pb-16">
+            <section className="flex h-full px-8 min-[360px]:px-[10%] md:px-10 lg:px-[calc(40px+8%)] pb-16">
               <ol className="h-full w-full">
-                <li className="ml-0 md:ml-22 max-md:mt-6 font-extrabold text-5xl md:text-7xl mb-4 md:mb-0 text-white">
+                <li className="mt-6 font-extrabold text-5xl md:text-7xl mb-4 md:mb-0 text-white">
                   <Reveal>
                     Gen AI <br />
                     <span className="opacity-60">Videos</span>
                   </Reveal>
                 </li>
                 
-                <li className="mx-0 md:mx-22 py-6 md:py-8 font-medium">
+                <li className="mx-0 py-6 md:py-8 font-medium">
                   <VideoCard 
                     thumbnailSrc={thumbnailExplainerVideo}
                     youtubeLink="https://www.youtube.com/watch?v=wZ10s6bX4X0"

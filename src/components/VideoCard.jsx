@@ -19,7 +19,7 @@ const VideoCard = ({
 
   return (
     <Reveal>
-      <div className="card-wrapper">
+      <div className="card-wrapper !px-0">
         <div className="card-thumbnail-wrapper md:!max-w-[45%] md:!min-w-[45%] md:!w-[45%]">
           {showVideoLink && (
             <a
