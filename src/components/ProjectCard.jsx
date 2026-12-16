@@ -3,7 +3,6 @@ import Reveal from "./Reveal";
 import thumbnailLumenAI from "../assets/thumbnailLumenAI.webp";
 import LumenaiLogo from "../assets/LumenaiLogo.gif";
 import thumbnailDataPrivacy from "../assets/thumbnailDataPrivacy.webp";
-import thumbnailPetAdoption from "../assets/thumbnailPetAdoption.webp";
 import thumbnailUnifiedDashboard from "../assets/thumbnailUnifiedDashboard.webp";
 import userResearch from "../assets/userResearch.webp";
 import thumbnailDacor from "../assets/dacor-thumbnail.webp";
@@ -23,7 +22,6 @@ const thumbnails = {
   thumbnailLumenAI: { src: thumbnailLumenAI, width: 800, height: 500 },
   thumbnailDataPrivacy: { src: thumbnailDataPrivacy, width: 800, height: 450 },
   thumbnailUnifiedDashboard: { src: thumbnailUnifiedDashboard, width: 760, height: 497 },
-  thumbnailPetAdoption: { src: thumbnailPetAdoption, width: 800, height: 523 },
 };
 
 /*
@@ -149,16 +147,6 @@ const projects = [
       "Designed dashboard to provide actionable security insights of the application groups, assets and network access for admin users to act-on.",
     badges: ["User Research", "Product Design"],
     link: "https://www.dropbox.com/scl/fi/8exq440g7csym7ceiomna/Case-Study-05-ColorToken-XShield-Dashboard.pdf?rlkey=x114gvby1eda4wg2mhdj935hm&st=hcpp4usr&dl=0",
-  },
-  {
-    thumbnail: "thumbnailPetAdoption",
-    youtubeLink: "https://www.youtube.com/watch?v=rYPZIdsFbAc&t=1s",
-    date: "Mar 2020",
-    title: "Pet Adoption App",
-    description:
-      "In India many pets are currently in shelters and pet-homes. Designed a mobile app that will help people looking for a new pet to connect with a right pet for them.",
-    badges: ["User Research", "Product Design"],
-    link: "https://www.dropbox.com/scl/fi/cvwbwioxa0r199o4v8am1/Case-Study-05-TakeMeHome-App.pdf?rlkey=idaqm9rsxkbhsnipzq2m7uthd&st=fbrd5dj4&dl=0",
   },
 ];
 
