@@ -66,17 +66,17 @@ const Hero = () => {
       </a>
       <Reveal>
       <div className="hero-heading">
-        Design leader, enterprise product strategist and Human-AI experience specialist
+        Design leader, enterprise product strategist and human-AI experience specialist
         <span className="text-turquoise-500">.</span>
       </div>
       <p className="hero-content">
-        UX Design leader with <strong>20+ years</strong> of enterprise <strong>B2B SaaS</strong> experience leading cross-functional design teams to deliver user-centered, outcome-driven product experiences at scale. Combines deep expertise in <strong>design systems</strong>, <strong>systems thinking</strong>, and <strong>usability testing</strong> to advance UX maturity and measurable business results.
+        I lead cross-functional design teams to deliver user-centered, outcome-driven experiences across enterprise <strong>B2B SaaS</strong> and AI-powered products. My expertise spans design strategy, agentic AI, <strong>design systems</strong>, <strong>systems thinking</strong> and <strong>usability testing</strong>, driving UX maturity and measurable business outcomes.
       </p>
       <p className="hero-content">
-        I'm passionate about crafting user-centric and human AI experiences and I specialize in bringing bold ideas to life from concept to execution.
+        I'm passionate about crafting intuitive human-AI experiences and bringing meaningful ideas to life, from concept to execution.
       </p>
       <p className="hero-content">
-        I also explore Vibe Coding, blending creativity with code to shape interactive and expressive digital experiences.
+        I also explore vibe coding and AI-assisted development, blending design, creativity and code to create interactive digital experiences and accelerate design-to-code workflows.
       </p>
       <div className="min-[360px]:mx-[10%] md:mx-[calc(40px+8%)] min-[360px]:w-[80%] md:w-auto px-0 py-4 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <SocialLinks />
