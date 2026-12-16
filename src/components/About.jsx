@@ -109,7 +109,7 @@ const About = () => {
                         loading="lazy"
                       />
                       <p>
-                        Over the years, I have evolved from{" "}
+                        My practice has evolved from{" "}
                         <mark className="font-extrabold">
                           studio and visual design into user experience and
                           product design strategy

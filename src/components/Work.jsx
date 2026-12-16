@@ -6,12 +6,6 @@ import Consultant from "../assets/Consultant.svg";
 import IBMLogo from "../assets/IBMLogo.svg";
 import targetLogo from "../assets/targetLogo.svg";
 import imLogo from "../assets/imLogo.svg";
-import ctLogo from "../assets/ctLogo.svg";
-import qhLogo from "../assets/qhLogo.svg";
-import dbsLogo from "../assets/dbsLogo.svg";
-import fireeyeLogo from "../assets/fireeyeLogo.svg";
-import mcafeeLogo from "../assets/mcafeeLogo.svg";
-import aztecLogo from "../assets/aztecLogo.svg";
 import lightbeamaiLogo from "../assets/lightbeamaiLogo.webp";
 import eucloidLogo from "../assets/eucloidLogo.webp";
 
@@ -20,12 +14,6 @@ const logoMap = {
   IBMLogo,
   targetLogo,
   imLogo,
-  ctLogo,
-  qhLogo,
-  dbsLogo,
-  fireeyeLogo,
-  mcafeeLogo,
-  aztecLogo,
   lightbeamaiLogo,
   eucloidLogo,
 };
@@ -34,14 +22,14 @@ const jobs = [
   {
     companyName: "Eucloid Data Solutions",
     designation: "UX Architect",
-    duration: "Dec 2025 to Present",
+    duration: "Dec 2025 to Oct 2026",
     logo: "eucloidLogo",
     alt: "Eucloid Data Solutions",
   },
   {
     companyName: "Independent Consultant",
     designation: "UX Design Consultant",
-    duration: "Oct 2023 to Dec 2025",
+    duration: "Oct 2024 to Dec 2025",
     logo: "Consultant",
     alt: "Independent Consultant Work",
   },
@@ -51,6 +39,13 @@ const jobs = [
     duration: "Apr 2024 to Oct 2024",
     logo: "IBMLogo",
     alt: "IBM Logo",
+  },
+  {
+    companyName: "Independent Consultant",
+    designation: "UX Design Consultant",
+    duration: "May 2023 to Apr 2024",
+    logo: "Consultant",
+    alt: "Independent Consultant Work",
   },
   {
     companyName: "Target Corp",
@@ -72,48 +67,6 @@ const jobs = [
     duration: "Mar 2020 to Sep 2021",
     logo: "lightbeamaiLogo",
     alt: "Independent Consultant Work",
-  },
-  {
-    companyName: "ColorTokens",
-    designation: "Senior UX Architect",
-    duration: "Mar 2018 to Mar 2020",
-    logo: "ctLogo",
-    alt: "ColorTokens Logo",
-  },
-  {
-    companyName: "Quick Heal Technologies",
-    designation: "Senior UX Manager",
-    duration: "Sep 2016 to Mar 2018",
-    logo: "qhLogo",
-    alt: "Quick Heal Technologies Logo",
-  },
-  {
-    companyName: "DBS Bank Singapore",
-    designation: "UI/UX Tech Lead Consultant",
-    duration: "Aug 2015 to Aug 2016",
-    logo: "dbsLogo",
-    alt: "DBS Bank Logo",
-  },
-  {
-    companyName: "FireEye",
-    designation: "UI UX Manager",
-    duration: "Jan 2015 to May 2015",
-    logo: "fireeyeLogo",
-    alt: "FireEye Logo",
-  },
-  {
-    companyName: "McAfee",
-    designation: "UI UX Manager",
-    duration: "May 2006 to Jan 2015",
-    logo: "mcafeeLogo",
-    alt: "McAfee Logo",
-  },
-  {
-    companyName: "AZTEC Software",
-    designation: "Senior UI Specialist",
-    duration: "Aug 2005 to May 2006",
-    logo: "aztecLogo",
-    alt: "AZTEC Software Logo",
   },
 ];
 
