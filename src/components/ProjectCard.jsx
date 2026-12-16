@@ -4,7 +4,6 @@ import thumbnailLumenAI from "../assets/thumbnailLumenAI.webp";
 import LumenaiLogo from "../assets/LumenaiLogo.gif";
 import thumbnailDataPrivacy from "../assets/thumbnailDataPrivacy.webp";
 import thumbnailPetAdoption from "../assets/thumbnailPetAdoption.webp";
-import thumbnailZeroTrust from "../assets/thumbnailZeroTrust.webp";
 import thumbnailUnifiedDashboard from "../assets/thumbnailUnifiedDashboard.webp";
 import userResearch from "../assets/userResearch.webp";
 import thumbnailDacor from "../assets/dacor-thumbnail.webp";
@@ -24,7 +23,6 @@ const thumbnails = {
   thumbnailLumenAI: { src: thumbnailLumenAI, width: 800, height: 500 },
   thumbnailDataPrivacy: { src: thumbnailDataPrivacy, width: 800, height: 450 },
   thumbnailUnifiedDashboard: { src: thumbnailUnifiedDashboard, width: 760, height: 497 },
-  thumbnailZeroTrust: { src: thumbnailZeroTrust, width: 734, height: 560 },
   thumbnailPetAdoption: { src: thumbnailPetAdoption, width: 800, height: 523 },
 };
 
@@ -161,16 +159,6 @@ const projects = [
       "In India many pets are currently in shelters and pet-homes. Designed a mobile app that will help people looking for a new pet to connect with a right pet for them.",
     badges: ["User Research", "Product Design"],
     link: "https://www.dropbox.com/scl/fi/cvwbwioxa0r199o4v8am1/Case-Study-05-TakeMeHome-App.pdf?rlkey=idaqm9rsxkbhsnipzq2m7uthd&st=fbrd5dj4&dl=0",
-  },
-  {
-    thumbnail: "thumbnailZeroTrust",
-    youtubeLink: "https://www.youtube.com/watch?v=uW1a5iQ7u1Q&t=1s",
-    date: "Dec 2018",
-    title: "Zero-trust Network Security",
-    description:
-      "Redesign visibility of workload protection, applications flows with all network access to improve security monitoring and operational excellence.",
-    badges: ["User Research", "Product Design"],
-    link: "https://www.dropbox.com/scl/fi/pnqrjbkm0zv0f8hfeew1j/Case-Study-04-Zero-trust-Network-Security-Solution.pdf?rlkey=v5s0wbgwphxtvehyahvlymrrf&st=ztiylinz&dl=0",
   },
 ];
 
