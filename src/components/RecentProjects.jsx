@@ -133,7 +133,7 @@ const RecentProjects = () => {
                           <TimelineProjectCard
                             href="https://github.com/iuixd/Lumen-AI-DS"
                             thumbnail={thumbnailLumenAIDS}
-                            titleLines={["Lumen AI Design System"]}
+                            titleLines={["Lumen AI Design System:", "AI-ready UI Components"]}
                             tools={pickTools("figma", "claude", "typescript", "javascript", "github")}
                             date="Jul 2026"
                             idPrefix="2026-c"

@@ -50,8 +50,9 @@ const projects = [
     thumbnail: "thumbnailLumenAIDS",
     date: "Jul 2026",
     title: "Lumen AI Design System",
-    description: "Design tokens, accessible React components, and enterprise UI patterns for Lumen products.",
-    badges: ["Design System", "Design Tokens", "Accessibility"],
+    description:
+      "AI-ready design system with design tokens, accessible React components and built-in instructions that help AI tools like Claude build enterprise UI correctly.",
+    badges: ["AI-Ready Design System", "Design Tokens", "Accessibility"],
     linkLabel: "View on GitHub",
     link: "https://github.com/iuixd/Lumen-AI-DS",
   },
