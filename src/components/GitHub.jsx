@@ -1,10 +1,32 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Footer from "./Footer";
 import Reveal from "./Reveal";
-import repos from "../data/repos.json";
+import savedRepos from "../data/repos.json";
+import { PUBLIC_REPOS_URL, mergeLiveRepos } from "../data/githubRepos";
 
 const GitHub = () => {
+  // Start from the list saved at build time so the page never waits on GitHub.
+  const [repos, setRepos] = useState(savedRepos);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const refresh = async () => {
+      try {
+        const res = await fetch(PUBLIC_REPOS_URL, { signal: controller.signal });
+        if (!res.ok) return;
+        const liveData = await res.json();
+        if (!controller.signal.aborted) setRepos(mergeLiveRepos(savedRepos, liveData));
+      } catch {
+        // Offline, blocked or rate-limited: keep showing the saved list.
+      }
+    };
+
+    refresh();
+    return () => controller.abort();
+  }, []);
+
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -136,7 +158,7 @@ const GitHub = () => {
                                   </span>
                                 )}
 
-                                <span>{formatDate(repo.updated_at)}</span>
+                                <span>{formatDate(repo.pushed_at)}</span>
                               </div>
                             </div>
                           ))}
