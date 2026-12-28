@@ -97,7 +97,7 @@ const Work = () => (
           <motion.div key={`${companyName}-${duration}`} id="work-item"
             className="work-wrapper cursor-default overflow-hidden">
             <div className="work">
-              <div className="mr-2 items-center align-middle">
+              <div className="mr-2 shrink-0 items-center align-middle">
                 <img
                   src={logoMap[logo]}
                   className="w-8 h-8"
@@ -108,7 +108,7 @@ const Work = () => (
                 />
               </div>
               <div>
-                <p className="font-semibold">{companyName}</p>
+                <p className="font-semibold whitespace-nowrap">{companyName}</p>
                 <p className="text-turquoise-800">{designation}</p>
               </div>
             </div>

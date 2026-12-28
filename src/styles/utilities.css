@@ -427,7 +427,7 @@
   }
 
   .work-wrapper {
-    @apply relative grid grid-cols-1 md:grid-cols-[56%_auto] gap-2 md:gap-4 justify-items-start my-1 p-2 rounded-lg before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:bg-turquoise-300 before:transition-all before:duration-300 before:ease-in-out hover:before:w-[calc(100%+1rem)];
+    @apply relative grid grid-cols-1 md:grid-cols-[1fr_auto] lg:grid-cols-1 xl:grid-cols-[1fr_auto] gap-2 md:gap-4 lg:gap-2 xl:gap-4 justify-items-start my-1 p-2 rounded-lg before:content-[''] before:absolute before:top-0 before:left-0 before:h-full before:w-0 before:bg-turquoise-300 before:transition-all before:duration-300 before:ease-in-out hover:before:w-[calc(100%+1rem)];
   }
 
   .work {
@@ -435,7 +435,7 @@
   }
 
   .work-duration {
-    @apply relative flex items-center justify-self-start md:justify-self-end text-[12px] md:text-[14px] leading-tight text-turquoise-800 align-text-bottom mt-1 md:mt-0 whitespace-nowrap;
+    @apply relative flex items-center justify-self-start md:justify-self-end lg:justify-self-start xl:justify-self-end text-[12px] md:text-[14px] leading-tight text-turquoise-800 align-text-bottom mt-1 md:mt-0 lg:mt-1 xl:mt-0 whitespace-nowrap;
   }
 
   .download-btn {
