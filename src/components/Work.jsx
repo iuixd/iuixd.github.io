@@ -20,6 +20,13 @@ const logoMap = {
 
 const jobs = [
   {
+    companyName: "Independent Consultant",
+    designation: "UX Design Consultant",
+    duration: "Oct 2026 to Present",
+    logo: "Consultant",
+    alt: "Independent Consultant Work",
+  },
+  {
     companyName: "Eucloid Data Solutions",
     designation: "UX Architect",
     duration: "Dec 2025 to Oct 2026",
