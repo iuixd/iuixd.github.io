@@ -1,0 +1,195 @@
+/* Above everything on the site: the highest layer elsewhere is the header photo at 201. */
+.dialog {
+  /* The artwork is 4:5 (1080x1350). Shown up to 900px tall, so high-resolution screens still
+     have more than enough detail to draw on, and smaller in proportion when the screen is.
+     --button-space is kept free above as well as below, so it sits in the exact middle.
+     Below 320px its words get too small to read, so from there the dialog scrolls. */
+  --button-space: 4.25rem;
+  --artwork-height: max(320px, min(900px, 100vh - 2 * var(--button-space), 125vw));
+  --artwork-height: max(320px, min(900px, 100dvh - 2 * var(--button-space), 125vw));
+  --px: calc(var(--artwork-height) / 1350); /* one pixel of the artwork, as shown */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* Opaque enough that white text passes AA even over a pure white page. */
+  /* The artwork's own background glow, measured from its empty last frame and carried on past
+     its edges. That is what hides the edges, with no change to the artwork. Opaque, because
+     page text showing through would stop dead at the artwork and give its outline away. */
+  background: radial-gradient(
+      ellipse calc(900 * var(--px)) calc(1023 * var(--px)) at calc(50% + 20 * var(--px))
+        calc(50% - 83 * var(--px)),
+      #023938 1%,
+      #023838 8%,
+      #033737 14%,
+      #033534 21%,
+      #033332 28%,
+      #033030 34%,
+      #022d2d 41%,
+      #022a2a 48%,
+      #022627 54%,
+      #012323 61%,
+      #012020 68%,
+      #011d1e 74%,
+      #011a1b 81%,
+      #011819 88%,
+      #011618 94%,
+      #011517 100%
+    )
+    local;
+  color: #fff;
+  text-align: center;
+  outline: none;
+}
+
+/* Snow falls around the artwork, never over it: flakes fade out as they near its edges. */
+.snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  --half-width: calc(var(--artwork-height) * 0.4);
+  --half-height: calc(var(--artwork-height) * 0.5);
+  --beside: linear-gradient(
+    90deg,
+    #000 calc(50% - var(--half-width) - 4rem),
+    transparent calc(50% - var(--half-width)) calc(50% + var(--half-width)),
+    #000 calc(50% + var(--half-width) + 4rem)
+  );
+  --above-and-below: linear-gradient(
+    180deg,
+    #000 calc(50% - var(--half-height) - 4rem),
+    transparent calc(50% - var(--half-height)) calc(50% + var(--half-height)),
+    #000 calc(50% + var(--half-height) + 4rem)
+  );
+  -webkit-mask-image: var(--beside), var(--above-and-below);
+  mask-image: var(--beside), var(--above-and-below);
+}
+
+/* margin: auto centres it both ways, and keeps the top reachable on very short screens.
+   Clicks fall through to the dialog, so the artwork counts as background. */
+.poster {
+  position: relative;
+  flex: none;
+  margin: auto;
+  padding: var(--button-space) 0;
+  pointer-events: none;
+}
+
+.artwork {
+  display: block;
+  width: calc(var(--artwork-height) * 0.8);
+  height: var(--artwork-height);
+  max-width: none;
+}
+
+/* Same look as .download-btn ("Download CV"). That one is see-through violet on a turquoise
+   card; here the turquoise is included, since the greeting behind it is dark. */
+.enterButton {
+  background: linear-gradient(var(--color-violet-500-20p), var(--color-violet-500-20p))
+    #33cdd2;
+  color: var(--color-violet-800); /* one step darker than .download-btn, to pass AA */
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.enterButton:hover {
+  background: var(--color-violet-500);
+  color: var(--color-violet-50);
+}
+
+.enterButton {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  min-height: 44px;
+  padding: 0 2rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+/* Phones held sideways: no room below the artwork, so the button moves beside it. */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 560px) {
+  .dialog {
+    --button-space: 0px;
+  }
+
+  .enterButton {
+    bottom: 12%;
+    left: calc(100% + 0.25rem);
+    padding: 0 1.5rem;
+    transform: none;
+  }
+}
+
+.closeButton {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: #46a4db; /* the blue of .enterButton, as an outline */
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.closeButton:hover {
+  color: #fff;
+}
+
+/* Below the header layer (200), so the open mobile menu is never covered. */
+.snowflakeButton {
+  position: fixed;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: var(--color-turquoise-900);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.snowflakeButton:hover {
+  background: var(--color-turquoise-700);
+}
+
+.closeButton svg,
+.snowflakeButton svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.enterButton:focus-visible,
+.closeButton:focus-visible,
+.snowflakeButton:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-turquoise-900);
+}
+
+/* The fixed header is centred on the viewport; see lockPage.js. The variable exists only
+   while the greeting is open. */
+:global(.nav-container),
+:global(.header-avatar-track) {
+  padding-right: var(--greeting-scrollbar, 0);
+}

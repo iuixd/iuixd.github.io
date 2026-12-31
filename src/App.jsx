@@ -9,6 +9,7 @@ const GitHub = lazy(() => import("./components/GitHub"));
 const Contact = lazy(() => import("./components/Contact"));
 import NotFound from "./components/NotFound";
 import Navbar from "./components/Navbar";
+import NewYearGreeting from "./components/new-year-greeting/NewYearGreeting";
 import { AvatarProvider } from "./context/AvatarContext";
 
 // Define layout with navbar
@@ -81,6 +82,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <RouterProvider router={router} />
+      <NewYearGreeting />
     </MotionConfig>
   );
 }
