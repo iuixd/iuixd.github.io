@@ -10,6 +10,7 @@ export const GREETING_CONFIG = {
   // Files in public/. The GIF is the backup for browsers that will not play the video by
   // themselves. greeting-2027.webp, next to this file, is the still for reduced motion.
   video: "/assets/happy-new-year-2027.mp4",
+  mobileVideo: "/assets/happy-new-year-2027-mobile.mp4", // same video, 864x1080, 2 MB not 11
   gif: "/assets/new-year-2027.gif",
 
   // The visible words are part of the video. These are the same words for screen readers:
@@ -28,7 +29,7 @@ export const GREETING_CONFIG = {
   reopenLabel: "Show New Year greeting",
 
   // Mobile means a viewport narrower than 768px, the site's own breakpoint.
-  flakeCount: { desktop: 160, mobile: 60 },
+  flakeCount: { desktop: 140, mobile: 56 },
 
   storageKey: "new-year-greeting-2027:seen",
 };

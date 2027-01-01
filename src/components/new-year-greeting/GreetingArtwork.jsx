@@ -6,10 +6,13 @@ import styles from "./NewYearGreeting.module.css";
 
 const SIZE = { width: 1080, height: 1350 };
 
+// Phones, upright or sideways.
+const MOBILE = "(max-width: 767px), (max-height: 500px)";
+
 /**
- * The looping greeting, shown exactly as supplied: the video, or the GIF where the browser will
- * not play video by itself (iOS Low Power Mode, for one), or a still of its finished first scene
- * when the visitor prefers reduced motion or nothing else loads.
+ * The looping greeting, shown as supplied but for a soft fade along its top edge: the video, or
+ * the GIF where the browser will not play video by itself (iOS Low Power Mode, for one), or a
+ * still of its finished first scene when the visitor prefers reduced motion or nothing else loads.
  * No text alternative here, on purpose: GreetingDialog.jsx gives screen readers the same words.
  */
 export default function GreetingArtwork() {
@@ -31,7 +34,6 @@ export default function GreetingArtwork() {
       <video
         ref={videoRef}
         className={styles.artwork}
-        src={GREETING_CONFIG.video}
         {...SIZE}
         muted
         loop
@@ -39,8 +41,11 @@ export default function GreetingArtwork() {
         disablePictureInPicture
         preload="auto"
         aria-hidden="true"
-        onError={() => setSource("gif")}
-      />
+      >
+        <source src={GREETING_CONFIG.mobileVideo} type="video/mp4" media={MOBILE} />
+        {/* The last source reports the error once none of them could be loaded. */}
+        <source src={GREETING_CONFIG.video} type="video/mp4" onError={() => setSource("gif")} />
+      </video>
     );
   }
 

@@ -84,6 +84,9 @@
   width: calc(var(--artwork-height) * 0.8);
   height: var(--artwork-height);
   max-width: none;
+  /* The ornaments' strings fade in from the dark instead of starting at a hard edge. */
+  -webkit-mask-image: linear-gradient(transparent, #000 4.5%);
+  mask-image: linear-gradient(transparent, #000 4.5%);
 }
 
 /* Same look as .download-btn ("Download CV"). That one is see-through violet on a turquoise
